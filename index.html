@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elvis Low · Marketing Specialist & Film Producer, Singapore</title>
+<meta name="description" content="Elvis Low is a marketing specialist and film producer in Singapore. Content planning, production, editing, ad creatives and custom websites for brands that want content people actually watch.">
+<meta property="og:title" content="Elvis Low · Content people actually want to watch">
+<meta property="og:description" content="Marketing specialist and film producer based in Singapore. 8 years across retail, F&B, fashion and agencies.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a14ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0a14ff;
+    --blue-deep:#0610b8;
+    --blue-tint:#d9dcff;
+    --ink:#111114;
+    --muted:#6b6b76;
+    --line:#e6e6ec;
+    --bg:#ffffff;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;background:radial-gradient(ellipse at center,#1220ff 0%,var(--blue) 45%,var(--blue-deep) 100%);color:#fff;display:flex;flex-direction:column;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(#5a63ff 0 25%,#8f95ff 25% 50%,#bfc3ff 50% 75%,var(--blue-tint) 75%);}
+  .topbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,4vw,36px)}
+  .logo{font-weight:600;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .logo .mark{display:grid;gap:3px}
+  .logo .mark i{display:block;height:3px;background:#fff;border-radius:2px}
+  .logo .mark i:nth-child(1){width:18px}.logo .mark i:nth-child(2){width:24px}.logo .mark i:nth-child(3){width:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9px;font-size:15px;font-weight:500;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.7);color:#fff}
+  .btn-white{background:#fff;color:var(--blue);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 3px 0 #0008a0}
+  .top-actions{display:flex;gap:10px}
+  .hero-center{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px 120px}
+  .hero-kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;opacity:.8;margin-bottom:22px}
+  .hero h1{font-size:clamp(44px,8vw,96px);font-weight:500;letter-spacing:-.035em;line-height:1.02;max-width:12ch}
+  .hero p{margin-top:24px;font-size:clamp(16px,2vw,19px);opacity:.85;max-width:36ch}
+
+  /* ---------- FLOATING NAV ---------- */
+  .pill-nav{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center}
+  .pill{display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(40,40,60,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25)}
+  .pill a{padding:8px 14px;border-radius:8px;font-size:14px;color:#fff;white-space:nowrap}
+  .pill a.active{background:#fff;color:var(--blue)}
+  .pill-cta{padding:9px 16px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.35);display:flex;gap:8px;align-items:center;white-space:nowrap}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(80px,11vw,140px) clamp(20px,4vw,40px)}
+  .wrap{max-width:1040px;margin:0 auto}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto clamp(48px,6vw,72px)}
+  .sec-head h2{font-size:clamp(30px,4.2vw,44px);font-weight:500;letter-spacing:-.025em;line-height:1.12}
+  .sec-head p{margin-top:14px;color:var(--muted);font-size:clamp(16px,1.8vw,19px)}
+
+  /* tab bar used on cards */
+  .tabbar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:var(--blue-tint);font-family:var(--mono);font-size:11.5px;color:var(--blue)}
+  .tabbar .arr{opacity:.6}
+
+  /* ---------- PROOF CARDS ---------- */
+  .cases{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+  .cases::before{content:"";position:absolute;left:8%;right:8%;top:48%;height:1px;background:var(--ink);opacity:.5;z-index:0}
+  .case{position:relative;z-index:1;border:9px solid var(--blue);border-top-width:0;border-radius:12px;background:var(--blue);box-shadow:0 18px 40px rgba(10,20,255,.18);transition:transform .35s ease}
+  .case .tabbar{border-radius:10px 10px 0 0;margin:0 -9px;border:1px solid var(--blue)}
+  .case-body{background:#fff;border-radius:8px;padding:26px 24px 20px;margin-top:9px}
+  .case:nth-child(1){transform:rotate(-2.2deg) translateY(36px)}
+  .case:nth-child(2){transform:rotate(1.2deg)}
+  .case:nth-child(3){transform:rotate(-1deg) translateY(24px)}
+  .case:hover{transform:rotate(0) translateY(-4px)}
+  .quote-mark{font-size:64px;line-height:.6;color:var(--blue);font-weight:700;font-style:italic;letter-spacing:-.1em;height:34px}
+  .case-lead{color:var(--muted);font-size:14px;margin:14px 0 10px}
+  .case-big{font-size:clamp(22px,2.3vw,27px);line-height:1.2;letter-spacing:-.015em;font-weight:500}
+  .case-num{color:var(--blue)}
+  .case-foot{display:flex;justify-content:space-between;margin-top:22px;padding-top:14px;border-top:1px dotted #aaa;font-size:13.5px}
+  .case-foot span:last-child{color:var(--blue)}
+
+  /* ---------- WORK ---------- */
+  .work-list{display:grid;gap:28px}
+  .work{display:grid;grid-template-columns:1.1fr 1fr;gap:0;align-items:center;border:1px solid var(--line);border-radius:20px;padding:12px;background:#fff;box-shadow:6px 6px 0 #ececf1}
+  .work:nth-child(even){grid-template-columns:1fr 1.1fr}
+  .work:nth-child(even) .work-media{order:2}
+  .work-media{position:relative;aspect-ratio:16/11;background:#050507;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .work-media .tabbar{background:#1b1b22;color:#8e93ff}
+  .player{flex:1;position:relative;display:grid;place-items:center}
+  .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+  .placeholder{display:flex;flex-direction:column;align-items:center;gap:14px;color:#777;font-family:var(--mono);font-size:12px;text-align:center;padding:20px}
+  .play{width:64px;height:64px;border-radius:50%;border:1.5px solid #3a3a48;display:grid;place-items:center}
+  .play::after{content:"";border-left:16px solid var(--blue);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .thumbs{display:flex;gap:6px;padding:8px;background:#0d0d12;overflow-x:auto}
+  .thumbs button{flex:none;font-family:var(--mono);font-size:11px;padding:6px 10px;border-radius:6px;border:1px solid #2a2a35;background:transparent;color:#aaa;cursor:pointer}
+  .thumbs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .work-text{padding:clamp(24px,4vw,48px)}
+  .work-text .cat{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.06em}
+  .work-text h3{font-size:clamp(28px,3.4vw,40px);font-weight:400;letter-spacing:-.025em;margin:10px 0 12px;line-height:1.1}
+  .work-text p{color:var(--muted);font-size:17px;max-width:34ch;margin-bottom:26px}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:#f6f6f9}
+  .about-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,5vw,72px);align-items:start}
+  .about h2{font-size:clamp(32px,4.4vw,50px);font-weight:500;letter-spacing:-.03em;line-height:1.08}
+  .about h2 em{font-style:normal;color:var(--blue)}
+  .about-text p{font-size:17.5px;color:#33333c;margin-bottom:18px}
+  .about-text p.last{color:var(--ink);font-weight:500}
+  .caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .caps span{font-size:14px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+  .caps span::before{content:"↳ ";color:var(--blue)}
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta{background:var(--blue);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+  .cta .wrap{position:relative}
+  .cta .kicker{font-family:var(--mono);font-size:13px;opacity:.8;display:inline-flex;align-items:center;gap:8px}
+  .cta .kicker i{width:8px;height:8px;border-radius:50%;background:#7dffa8;box-shadow:0 0 10px #7dffa8}
+  .cta h2{font-size:clamp(38px,6.5vw,80px);font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:20px auto 34px;max-width:14ch}
+  .cta .phone{display:block;font-family:var(--mono);font-size:clamp(20px,3vw,30px);letter-spacing:.06em;margin-bottom:30px;opacity:.95}
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:#fff}
+  .marquee-track{display:flex;width:max-content;animation:scroll 32s linear infinite}
+  .marquee span{font-size:clamp(28px,4vw,46px);font-weight:500;letter-spacing:-.03em;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+  .marquee span::after{content:"✳";color:var(--blue);font-size:.7em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  footer{padding:36px clamp(20px,4vw,40px) 110px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  /* reveal */
+  .reveal{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s ease}
+  .reveal.in{opacity:1;translate:0 0}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .cases{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+    .cases::before{display:none}
+    .case:nth-child(n){transform:rotate(0)}
+    .case:nth-child(1){transform:rotate(-1.5deg)}
+    .case:nth-child(3){transform:rotate(1deg)}
+    .work,.work:nth-child(even){grid-template-columns:1fr}
+    .work:nth-child(even) .work-media{order:0}
+    .work-text{padding:26px 14px 16px}
+    .about-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .top-actions .btn-ghost{display:none}
+    .pill a{padding:8px 10px;font-size:13px}
+    .pill a.hide-sm{display:none}
+    .pill-cta{font-size:13px;padding:9px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .marquee-track{animation:none}
+    .reveal{opacity:1;translate:0 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="topbar">
+    <a href="#top" class="logo"><span class="mark"><i></i><i></i><i></i></span>Elvis Low</a>
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="#work">See work</a>
+      <a class="btn btn-white" href="tel:+6597996147">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-center">
+    <div class="hero-kicker">MARKETING SPECIALIST · FILM PRODUCER · SINGAPORE</div>
+    <h1>Content people actually want to watch</h1>
+    <p>8 years making content for retail, F&amp;B, fashion and agencies. From a 30-second Reel to a full brand campaign.</p>
+  </div>
+</header>
+
+<!-- FLOATING NAV -->
+<nav class="pill-nav" aria-label="Sections">
+  <div class="pill">
+    <a href="#top" data-sec="top" class="active">Home</a>
+    <a href="#work" data-sec="work">Work</a>
+    <a href="#about" data-sec="about" class="hide-sm">About</a>
+    <a href="#contact" data-sec="contact">Contact</a>
+  </div>
+  <a class="pill-cta" href="tel:+6597996147">Call me ↗</a>
+</nav>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Numbers behind the content</h2>
+      <p>What happens when the same person plans, shoots and edits.</p>
+    </div>
+    <div class="cases">
+      <article class="case reveal">
+        <div class="tabbar"><span class="arr">↳</span><span>hustle.case</span><span>[✳]</span></div>
+        <div class="case-body">
+          <div class="quote-mark">//</div>
+          <p class="case-lead">As the sole creator behind Hustle Singapore's social media:</p>
+          <p class="case-big">Grew Instagram from <span class="case-num">8,000</span> to over <span class="case-num">30,000</span> followers.</p>
+          <div class="case-foot"><span>Hustle Singapore</span><span>Social</span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="tabbar"><span class="arr">↳</span><span>studio.case</span><span>[✳]</span></div>
+        <div class="case-body">
+          <div class="quote-mark">//</div>
+          <p class="case-lead">Led the launch of Hustle's in-house Creative Studio:</p>
+          <p class="case-big">Multiple videos past <span class="case-num">1M views</span>, with clients like Hyundai and McLaren.</p>
+          <div class="case-foot"><span>Creative Studio</span><span>Production</span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="tabbar"><span class="arr">↳</span><span>founder.case</span><span>[✳]</span></div>
+        <div class="case-body">
+          <div class="quote-mark">//</div>
+          <p class="case-lead">Beyond marketing, I've worn the entrepreneur hat:</p>
+          <p class="case-big">Co-founded a café that scaled to <span class="case-num">RM900k</span> in annual sales.</p>
+          <div class="case-foot"><span>Café business</span><span>Founder</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Selected work</h2>
+      <p>Creator content, brand campaigns and IP projects, planned and produced end to end.</p>
+    </div>
+    <div class="work-list" id="workList"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <h2 class="reveal">Hi, I'm Elvis. I make content <em>people choose to watch.</em></h2>
+    <div class="about-text reveal">
+      <p>I'm a marketing specialist and film producer based in Singapore. Over the past 8 years I've worked across retail, F&amp;B, fashion and marketing agencies, helping brands grow their digital presence through content and storytelling.</p>
+      <p>As the sole creator behind Hustle Singapore's social media, I grew their Instagram from 8,000 to over 30,000 followers, produced multiple videos that crossed a million views, and led the launch of their in-house Creative Studio, working with clients like Hyundai and McLaren.</p>
+      <p>I've also co-founded a café business that scaled to RM900k in annual sales, and directed a documentary that earned media coverage across Singapore and Malaysia.</p>
+      <p class="last">Whether it's a 30-second Reel or a full brand campaign, the goal is the same: make content people actually want to watch.</p>
+      <div class="caps">
+        <span>Content planning</span><span>Production</span><span>Editing</span><span>Custom websites</span><span>Ad creatives</span><span>Digital marketing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-label="Brands and projects">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="kicker"><i></i>AVAILABLE FOR COLLABORATION</div>
+    <h2>Got something worth watching?</h2>
+    <a class="phone" href="tel:+6597996147">+65 9799 6147</a>
+    <a class="btn btn-white" href="tel:+6597996147">Start a project ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Elvis Low</span>
+  <span>SINGAPORE // MALAYSIA</span>
+</footer>
+
+<script>
+/* =========================================================
+   EDIT YOUR WORK HERE
+   Put YouTube, Vimeo or .mp4 links into "videos".
+   Leave the list empty to show the "coming soon" placeholder.
+   ========================================================= */
+const WORK = [
+  {
+    file: "creator.reel",
+    cat: "CATEGORY_01",
+    title: "Content Creator",
+    desc: "Short-form content planned, shot and edited end to end, built to be watched to the last second.",
+    videos: [
+      // { label: "Reel 01", url: "https://www.youtube.com/watch?v=XXXX" },
+    ]
+  },
+  {
+    file: "campaign.film",
+    cat: "CATEGORY_02",
+    title: "Brand Campaigns",
+    desc: "Campaign films and ad creatives for brands, including work with Hyundai and McLaren.",
+    videos: []
+  },
+  {
+    file: "ip.project",
+    cat: "CATEGORY_03",
+    title: "Content Creator IP Project",
+    desc: "Personal IP series for founders and creators, from positioning to the episode that lands.",
+    videos: []
+  }
+];
+
+const BRANDS = ["Hyundai","McLaren","Hustle Singapore","Shanghai Fashion Week"];
+
+/* ---------- render work ---------- */
+function embed(url){
+  const yt = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+  if (yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}?rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  const vm = url.match(/vimeo\.com\/(\d+)/);
+  if (vm) return `<iframe src="https://player.vimeo.com/video/${vm[1]}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  return `<video src="${url}" controls playsinline preload="metadata"></video>`;
+}
+const list = document.getElementById("workList");
+WORK.forEach((w, i) => {
+  const el = document.createElement("article");
+  el.className = "work reveal";
+  const has = w.videos.length > 0;
+  el.innerHTML = `
+    <div class="work-media">
+      <div class="tabbar"><span class="arr">↳</span><span>${w.file}</span><span>[✳]</span></div>
+      <div class="player">${has ? embed(w.videos[0].url) : `<div class="placeholder"><div class="play"></div>// New work loading soon</div>`}</div>
+      ${w.videos.length > 1 ? `<div class="thumbs">${w.videos.map((v,j)=>`<button class="${j===0?'on':''}" data-j="${j}">${v.label||('Video '+(j+1))}</button>`).join("")}</div>` : ""}
+    </div>
+    <div class="work-text">
+      <div class="cat">// ${w.cat}</div>
+      <h3>${w.title}</h3>
+      <p>${w.desc}</p>
+      <a class="btn btn-blue" href="#contact">Make one with me ↗</a>
+    </div>`;
+  list.appendChild(el);
+  el.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {
+    el.querySelectorAll(".thumbs button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    el.querySelector(".player").innerHTML = embed(w.videos[+b.dataset.j].url);
+  }));
+});
+
+/* ---------- marquee ---------- */
+const mq = document.getElementById("marquee");
+const row = BRANDS.concat(BRANDS).map(b => `<span>${b}</span>`).join("");
+mq.innerHTML = row + row;
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- active pill ---------- */
+const links = [...document.querySelectorAll(".pill a")];
+const secs = ["top","work","about","contact"].map(id => document.getElementById(id));
+addEventListener("scroll", () => {
+  const y = scrollY + innerHeight * .4;
+  let cur = "top";
+  secs.forEach(s => { if (s && s.offsetTop <= y) cur = s.id; });
+  links.forEach(a => a.classList.toggle("active", a.dataset.sec === cur));
+}, {passive:true});
+</script>
+</body>
+</html>
