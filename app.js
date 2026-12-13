@@ -218,3 +218,19 @@ if (loader) {
 } else {
   nav.classList.add("shown");
 }
+
+/* 3D tilt on cards (desktop pointers only) */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".case, .step, .press-card, .acct, .panel-frame").forEach(el => {
+    el.classList.add("tilt");
+    const max = el.classList.contains("panel-frame") ? 3 : 9;
+    let base = "";
+    el.addEventListener("pointerenter", () => { base = getComputedStyle(el).transform === "none" ? "" : ""; el.style.transition = "transform .15s ease-out"; });
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateX(${-y * max}deg) rotateY(${x * max}deg) translateZ(0)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)"; el.style.transform = ""; });
+  });
+}
