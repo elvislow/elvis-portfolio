@@ -48,8 +48,8 @@ const WORK = [
 ];
 
 const IP = [
-  ["Ang Brothers · Wake customs: red thread, sweets and 20 cents", "https://www.tiktok.com/@angbrothersfuneral/video/7708044234644802834"],
-  ["Ang Brothers · That paper figure at the wake is a spirit effigy", "https://www.tiktok.com/@angbrothersfuneral/video/7702721405590261000"],
+  ["Ang Brothers · Never bring these funeral items home", "https://www.instagram.com/reel/Dfv36fFE56_/"],
+  ["Ang Brothers · Why family wear pink at a funeral", "https://www.instagram.com/reel/Dg1oSJVBcLV/"],
   ["Toyota Alphard Hybrid 2.5 Z", "https://youtube.com/shorts/1lJpSJ4g43w"],
   ["CHING KAI · paper art, digital design, scenography", "https://youtube.com/shorts/WxNbgg-dmYw"],
   ["Namewee MV · behind the scenes", "https://youtu.be/rxSHWOfRCD8"],
