@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elvis-portfolio-lilac.vercel.app/sitemap.xml
