@@ -177,10 +177,10 @@ function hero(types) {
   };
 
   // mostly video objects; a few decorative ones
-  const MIX = ["play", "phone", "camera", "screen", "clapper", "reel", "play", "post", "phone", "camera", "heart",
-               "play", "clapper", "screen", "reel", "phone", "star", "play", "camera", "ring"];
+  // only video previews (with real thumbnails) and play buttons
+  const MIX = ["phone", "play", "screen", "phone", "post", "play", "screen", "phone", "play", "post"];
   const VIDEO = new Set(["play", "phone", "camera", "screen", "clapper", "reel", "post"]);
-  const COUNT = mobile ? 200 : 540;
+  const COUNT = mobile ? 130 : 330;
   const aspect = innerWidth / innerHeight;
   const sx = aspect < .8 ? .42 : 1, sy = aspect < .8 ? 1.35 : 1;
   const objs = [];
@@ -191,11 +191,11 @@ function hero(types) {
       const spread = 1 + (9 - z) / 30;
       x = (Math.random() - .5) * 34 * spread * sx;
       y = (Math.random() - .5) * 20 * spread * sy;
-    } while (Math.abs(x) < 8 * sx && Math.abs(y) < 3.6 && z > -9);
+    } while (Math.abs(x) < 10 * sx && Math.abs(y) < 5 && z > -12);
     const type = MIX[i % MIX.length];
     objs.push({
       type, tex: i % IDS.length, color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
-      home: new THREE.Vector3(x, y, z), size: ((type === "phone" || type === "screen" || type === "post" ? .75 : .6) + Math.random() * .45) * (VIDEO.has(type) ? 1.5 : 1),
+      home: new THREE.Vector3(x, y, z), size: ((type === "phone" || type === "screen" || type === "post" ? .75 : .6) + Math.random() * .45) * (VIDEO.has(type) ? 1.5 : 1) * 1.5,
       rot: new THREE.Euler((Math.random() - .5) * 1.5, (Math.random() - .5) * 2, (Math.random() - .5) * .9),
       spin: (Math.random() - .5) * .6, bob: Math.random() * Math.PI * 2, delay: Math.random() * .7,
       push: new THREE.Vector3(), pos: new THREE.Vector3()
