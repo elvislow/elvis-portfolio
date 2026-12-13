@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://i.ytimg.com/vi/AXalds_rmyE/hqdefault.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0000ff">
+<meta name="theme-color" content="#651f76">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
@@ -411,6 +411,75 @@
   .cta{color:#fff}
   .site-footer{display:block}
   .foot-base{display:flex!important}
+
+  /* =================== v4: purple gradient palette =================== */
+  :root{--g1:#f240b6;--g2:#ce37a6;--g3:#ac2f95;--g4:#892787;--g5:#651f76;--g6:#441766;--g7:#271057;
+    --grad:linear-gradient(180deg,var(--g1) 0%,var(--g3) 35%,var(--g5) 65%,var(--g7) 100%);
+    --blue:#ac2f95;--blue-deep:#271057;--blue-tint:#fbd3ee;--lime:#b8ff2e;--yellow:#ffd600;--ink:#1a0a3a}
+  body{background:var(--g7)}
+  .hero{background:var(--grad)!important}
+  .blobs i:nth-child(1){background:var(--g1)}
+  .blobs i:nth-child(2){background:#7b2cff}
+  .blobs i:nth-child(3){background:var(--g3)}
+  .blobs i:nth-child(4){background:#ff6fd0}
+  .blobs i:nth-child(5){background:var(--g6)}
+  .blobs{opacity:.75}
+  .hero h1 .hl-pink{background:var(--lime);color:var(--g7)}
+  .hero h1 .hl-lime{background:#fff;color:var(--g3)}
+  .hero h1 .c-y{color:var(--yellow)}
+  .hero::after{background:linear-gradient(#271057 0 25%,#441766 25% 50%,#892787 50% 75%,var(--g1) 75%)!important}
+  .loader{background:var(--grad)!important}
+  .btn-white{color:var(--g5)}
+  .btn-blue{background:var(--g3);box-shadow:0 3px 0 var(--g7)}
+  .pill a.active{color:var(--g5)}
+  .pill-cta{background:var(--g3)}
+  /* sections */
+  .c-pink{--bg:var(--g1);--fg:#fff;--bg-a:#f240b640;--bg-b:#f240b680;--bg-c:#f240b6c0}
+  #proof{background:linear-gradient(180deg,var(--g1),var(--g2))}
+  #work{--bg:var(--g7);--fg:#fff;--bg-a:#27105740;--bg-b:#27105780;--bg-c:#271057c0}
+  #ip{--bg:var(--g3);--fg:#fff;--bg-a:#ac2f9540;--bg-b:#ac2f9580;--bg-c:#ac2f95c0}
+  #process{--bg:#fbe3f3;--fg:var(--g7);--bg-a:#fbe3f340;--bg-b:#fbe3f380;--bg-c:#fbe3f3c0}
+  #press{--bg:var(--g5);--fg:#fff;--bg-a:#651f7640;--bg-b:#651f7680;--bg-c:#651f76c0}
+  #bts{--bg:var(--g1);--fg:#fff;--bg-a:#f240b640;--bg-b:#f240b680;--bg-c:#f240b6c0}
+  #about{--bg:var(--g6);--fg:#fff;--bg-a:#44176640;--bg-b:#44176680;--bg-c:#441766c0}
+  #faq{--bg:#fbe3f3;--fg:var(--g7);--bg-a:#fbe3f340;--bg-b:#fbe3f380;--bg-c:#fbe3f3c0}
+  .about h2 em{color:var(--lime)}
+  .about .caps span::before{color:var(--lime)}
+  .sec-ink{background:var(--g7)}
+  .sec-ink span:nth-child(3n+1){color:var(--g1)}
+  .sec-ink span:nth-child(3n+2){color:var(--lime)}
+  .sec-ink span:nth-child(3n){color:#fbd3ee}
+  .sec-ink span::after{color:var(--yellow)}
+  .cta{background:var(--grad)!important}
+  .site-footer{background:linear-gradient(180deg,var(--g5),var(--g7))}
+  .site-footer::after{background:linear-gradient(#f240b6 0 25%,#ac2f95 25% 50%,#892787 50% 75%,transparent 75%)}
+  .bigword span:hover{filter:drop-shadow(0 0 14px var(--g1))}
+  .foot-grid nav a:hover{color:var(--lime)}
+  /* hard shadows in deep purple, accent lime */
+  .panel-frame,.case,.press-card,.acct,.faq,.bts img,#process .step{box-shadow:8px 8px 0 var(--g7)}
+  #work .panel-frame{box-shadow:8px 8px 0 var(--g1);border-color:#fff}
+  .panel-frame,.press-card,.acct,.faq,.bts img,.tabs button{border-color:var(--g7)}
+  #process .step .n{color:var(--g3)}
+  .tabs button{background:#fff;color:var(--g7)}
+  .tabs button[aria-selected="true"]{background:var(--lime);border-color:var(--lime);color:var(--g7);box-shadow:4px 4px 0 var(--g1)}
+  .tabs button[aria-selected="true"] span{color:var(--g5)}
+  .case{border-color:var(--g5);background:var(--g5)}
+  .case .tabbar{border-color:var(--g5);background:#fbd3ee;color:var(--g5)}
+  .quote-mark,.case-num,.case-foot span:last-child{color:var(--g3)}
+  .tabbar{background:#fbd3ee;color:var(--g5)}
+  .panel-inner .tabbar{background:#1d0b3f;color:#f7a8e0}
+  .tile:hover{box-shadow:0 10px 30px rgba(242,64,182,.45)}
+  .tile .t-tag{color:#f7a8e0}
+  .tile .t-play::after{border-left-color:#fff}
+  .press-card .src{background:var(--g3)}
+  .press-card .more{color:var(--g3)}
+  .acct .go{color:var(--g3)}
+  .faq summary::after{color:var(--g3)}
+  .play::after{border-left-color:var(--g1)}
+  ::selection{background:var(--g1);color:#fff}
+  .hero-center::before{content:"";position:absolute;left:50%;top:50%;width:min(92vw,900px);height:min(46vh,420px);translate:-50% -55%;
+    background:radial-gradient(closest-side,rgba(39,16,87,.62),rgba(39,16,87,.25) 60%,transparent);filter:blur(10px);z-index:-1;pointer-events:none}
+  .hero h1{text-shadow:0 3px 24px rgba(39,16,87,.7)}
 </style>
 </head>
 <body>

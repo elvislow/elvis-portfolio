@@ -10,7 +10,7 @@ function supportsGL() {
   catch (e) { return false; }
 }
 
-const PALETTE = [0xff2d95, 0xffd600, 0xb8ff2e, 0xff7a00, 0x8b3dff, 0x00d4ff, 0xffffff, 0xff4d4d, 0x2b2bff];
+const PALETTE = [0xf240b6, 0xce37a6, 0xac2f95, 0x892787, 0x651f76, 0x441766, 0xffffff, 0xfbd3ee, 0xb8ff2e, 0xffd600];
 const IDS = ["AXalds_rmyE", "h7-2eXjbsDc", "AzRiiFb6280", "RqKsiFO0WaE", "joESQvYVZ-k", "n8U7gz6RrcQ",
   "G0zFtEDwMEA", "rxSHWOfRCD8", "BuTPC0dPAds", "GttJwAdVTwM", "k_imUIoZ7P0", "zdxdfsjBAWM",
   "1lJpSJ4g43w", "SOdhQbEuByo", "gd556LJOj8M", "MSj6Ix7vKjE"];
@@ -92,6 +92,12 @@ function buildTypes() {
   const ring = new THREE.TorusGeometry(.8, .3, 18, 40);
   types.ring = { parts: [{ geo: ring, mat: tint, tint: true }] };
 
+  // film reel: disc with holes + hub
+  const reel = new THREE.Shape(); reel.absarc(0, 0, 1, 0, Math.PI * 2, false);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, h = new THREE.Path(); h.absarc(Math.cos(a) * .55, Math.sin(a) * .55, .2, 0, Math.PI * 2, true); reel.holes.push(h); }
+  const hub = new THREE.CylinderGeometry(.18, .18, .4, 20); hub.rotateX(Math.PI / 2);
+  types.reel = { parts: [{ geo: extrude(reel, .18, .05), mat: tint, tint: true }, { geo: hub, mat: dark }] };
+
   // clapperboard: slab + striped hinged bar
   const stripeTex = (() => {
     const c = document.createElement("canvas"); c.width = 256; c.height = 32;
@@ -170,8 +176,11 @@ function hero(types) {
     return (cache[key] = m);
   };
 
-  const MIX = ["phone", "phone", "screen", "post", "heart", "star", "play", "camera", "ring", "clapper", "phone", "heart", "star", "play"];
-  const COUNT = mobile ? 230 : 620;
+  // mostly video objects; a few decorative ones
+  const MIX = ["play", "phone", "camera", "screen", "clapper", "reel", "play", "post", "phone", "camera", "heart",
+               "play", "clapper", "screen", "reel", "phone", "star", "play", "camera", "ring"];
+  const VIDEO = new Set(["play", "phone", "camera", "screen", "clapper", "reel", "post"]);
+  const COUNT = mobile ? 200 : 540;
   const aspect = innerWidth / innerHeight;
   const sx = aspect < .8 ? .42 : 1, sy = aspect < .8 ? 1.35 : 1;
   const objs = [];
@@ -182,11 +191,11 @@ function hero(types) {
       const spread = 1 + (9 - z) / 30;
       x = (Math.random() - .5) * 34 * spread * sx;
       y = (Math.random() - .5) * 20 * spread * sy;
-    } while (Math.abs(x) < 7 * sx && Math.abs(y) < 3 && z > -8);
+    } while (Math.abs(x) < 8 * sx && Math.abs(y) < 3.6 && z > -9);
     const type = MIX[i % MIX.length];
     objs.push({
       type, tex: i % IDS.length, color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
-      home: new THREE.Vector3(x, y, z), size: (type === "phone" || type === "screen" || type === "post" ? .75 : .6) + Math.random() * .45,
+      home: new THREE.Vector3(x, y, z), size: ((type === "phone" || type === "screen" || type === "post" ? .75 : .6) + Math.random() * .45) * (VIDEO.has(type) ? 1.5 : 1),
       rot: new THREE.Euler((Math.random() - .5) * 1.5, (Math.random() - .5) * 2, (Math.random() - .5) * .9),
       spin: (Math.random() - .5) * .6, bob: Math.random() * Math.PI * 2, delay: Math.random() * .7,
       push: new THREE.Vector3(), pos: new THREE.Vector3()
@@ -272,7 +281,7 @@ function rails(types) {
 
   const start = () => document.getElementById("proof").offsetTop;
   const end = () => document.querySelector(".site-footer").offsetTop;
-  const KINDS = ["heart", "camera", "star", "play", "clapper", "ring", "phone", "heart", "star", "camera", "play", "ring"];
+  const KINDS = ["play", "camera", "heart", "clapper", "reel", "star", "phone", "play", "camera", "ring", "clapper", "reel"];
   const objs = [];
   const N = mobile ? 14 : 30;
   for (let i = 0; i < N; i++) {
