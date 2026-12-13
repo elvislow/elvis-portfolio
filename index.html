@@ -782,6 +782,13 @@
   @media (max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.svc-grid{grid-template-columns:1fr}.svc-card{min-height:0}}
   .about-grid2.no-photo{grid-template-columns:1fr;max-width:820px}
+  /* never clip glyphs: room for caps, italic overhang and descenders inside reveal masks */
+  .lines .ln{padding:.16em .18em .24em!important;margin:-.16em -.18em -.24em!important}
+  .hero .rise{padding:.1em .15em .2em;margin:-.1em -.15em -.2em}
+  .cta h2 .ln,.cta h2{overflow:visible}
+  /* keep the whole headline + bottom line above the dock on short desktop screens */
+  .hero h1.hx{font-size:clamp(54px,min(9.6vw,15vh),148px)}
+  .hero-center{padding-bottom:max(96px,11vh)}
 </style>
 </head>
 <body>
