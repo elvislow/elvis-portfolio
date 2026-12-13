@@ -1,135 +1,212 @@
-// 3D hero: a dense field of phones, screens and posts showing real work thumbnails.
-// Instanced meshes keep hundreds of objects cheap to draw.
+// 3D layer for the whole site:
+//  1) hero: a dense, colourful field of phones, screens and 3D stickers
+//  2) rails: 3D stickers floating down the page margins as you scroll
 import * as THREE from "./vendor/three.module.min.js";
 
-const host = document.getElementById("hero3d");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
+const mobile = innerWidth < 700 || matchMedia("(pointer: coarse)").matches;
 function supportsGL() {
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }
   catch (e) { return false; }
 }
-if (host && supportsGL()) init();
 
-function init() {
-  const mobile = innerWidth < 700 || matchMedia("(pointer: coarse)").matches;
+const PALETTE = [0xff2d95, 0xffd600, 0xb8ff2e, 0xff7a00, 0x8b3dff, 0x00d4ff, 0xffffff, 0xff4d4d, 0x2b2bff];
+const IDS = ["AXalds_rmyE", "h7-2eXjbsDc", "AzRiiFb6280", "RqKsiFO0WaE", "joESQvYVZ-k", "n8U7gz6RrcQ",
+  "G0zFtEDwMEA", "rxSHWOfRCD8", "BuTPC0dPAds", "GttJwAdVTwM", "k_imUIoZ7P0", "zdxdfsjBAWM",
+  "1lJpSJ4g43w", "SOdhQbEuByo", "gd556LJOj8M", "MSj6Ix7vKjE"];
+
+/* ---------------- geometry kit ---------------- */
+function rounded(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+function extrude(shape, depth, bevel = .05) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 6 });
+  g.center();
+  return g;
+}
+function screenGeo(w, h, r, z) {
+  const g = new THREE.ShapeGeometry(rounded(w, h, r), 4);
+  const uv = g.attributes.uv, p = g.attributes.position;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5);
+  g.translate(0, 0, z);
+  return g;
+}
+function heartShape(s = 1) {
+  const h = new THREE.Shape();
+  h.moveTo(0, -.9 * s);
+  h.bezierCurveTo(-.2 * s, -.65 * s, -1.05 * s, -.15 * s, -1.05 * s, .35 * s);
+  h.bezierCurveTo(-1.05 * s, .85 * s, -.45 * s, 1.05 * s, 0, .6 * s);
+  h.bezierCurveTo(.45 * s, 1.05 * s, 1.05 * s, .85 * s, 1.05 * s, .35 * s);
+  h.bezierCurveTo(1.05 * s, -.15 * s, .2 * s, -.65 * s, 0, -.9 * s);
+  return h;
+}
+function starShape(points = 8, outer = 1, inner = .42) {
+  const s = new THREE.Shape();
+  for (let i = 0; i <= points * 2; i++) {
+    const a = (i / (points * 2)) * Math.PI * 2 + Math.PI / 2, r = i % 2 ? inner : outer;
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    i ? s.lineTo(x, y) : s.moveTo(x, y);
+  }
+  return s;
+}
+function triShape(s = .45) {
+  const t = new THREE.Shape();
+  t.moveTo(-s * .7, -s); t.lineTo(s * 1.05, 0); t.lineTo(-s * .7, s); t.lineTo(-s * .7, -s);
+  return t;
+}
+
+// Each type: list of parts. part.tint=true -> takes the instance colour.
+function buildTypes() {
+  const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .35, metalness: 0 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x15151c, roughness: .3, metalness: .5 });
+  const glass = new THREE.MeshStandardMaterial({ color: 0x0a0a2a, roughness: .1, metalness: .8 });
+  const tint = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .32, metalness: .08 });
+
+  const types = {};
+  const device = (w, h, r) => ({ w, h, r, parts: [{ geo: extrude(rounded(w, h, r), .14, .05), mat: tint, tint: true }], screen: screenGeo(w - .16, h - .16, r * .7, .14) });
+  types.phone = device(1.5, 2.75, .22);
+  types.screen = device(2.6, 1.55, .16);
+  types.post = device(1.9, 1.9, .2);
+
+  types.heart = { parts: [{ geo: extrude(heartShape(), .45, .12), mat: tint, tint: true }] };
+  types.star = { parts: [{ geo: extrude(starShape(), .38, .08), mat: tint, tint: true }] };
+
+  const tri = extrude(triShape(), .16, .04); tri.translate(.06, 0, .32);
+  types.play = { parts: [{ geo: extrude(rounded(2, 1.45, .42), .4, .1), mat: tint, tint: true }, { geo: tri, mat: white }] };
+
+  const lens = new THREE.CylinderGeometry(.42, .48, .7, 28); lens.rotateX(Math.PI / 2); lens.translate(0, -.05, .6);
+  const glassG = new THREE.CircleGeometry(.36, 28); glassG.translate(0, -.05, .96);
+  const reelA = new THREE.CylinderGeometry(.42, .42, .16, 28); reelA.rotateZ(Math.PI / 2); reelA.translate(-.35, 1.05, 0);
+  const reelB = reelA.clone(); reelB.translate(.85, .05, 0);
+  types.camera = {
+    parts: [
+      { geo: extrude(rounded(1.9, 1.25, .2), .8, .08), mat: tint, tint: true },
+      { geo: lens, mat: dark }, { geo: glassG, mat: glass }, { geo: reelA, mat: dark }, { geo: reelB, mat: dark }
+    ]
+  };
+  const ring = new THREE.TorusGeometry(.8, .3, 18, 40);
+  types.ring = { parts: [{ geo: ring, mat: tint, tint: true }] };
+
+  // clapperboard: slab + striped hinged bar
+  const stripeTex = (() => {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 32;
+    const x = c.getContext("2d"); x.fillStyle = "#111"; x.fillRect(0, 0, 256, 32); x.fillStyle = "#fff";
+    for (let i = -1; i < 9; i++) { x.beginPath(); x.moveTo(i * 32, 32); x.lineTo(i * 32 + 16, 0); x.lineTo(i * 32 + 32, 0); x.lineTo(i * 32 + 16, 32); x.fill(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  const bar = new THREE.BoxGeometry(2.2, .38, .14); bar.rotateZ(.18); bar.translate(.05, 1.0, 0);
+  types.clapper = { parts: [{ geo: extrude(rounded(2.2, 1.6, .1), .14, .03), mat: tint, tint: true }, { geo: bar, mat: new THREE.MeshStandardMaterial({ map: stripeTex, roughness: .4 }) }] };
+  return types;
+}
+
+/* ---------------- instancing helper ---------------- */
+function instanceSet(scene, types, objs, screens) {
+  // group objects by type
+  const byType = {};
+  objs.forEach(o => (byType[o.type] = byType[o.type] || []).push(o));
+  const meshes = [];
+  for (const tname in byType) {
+    const list = byType[tname], T = types[tname];
+    T.parts.forEach(p => {
+      const im = new THREE.InstancedMesh(p.geo, p.mat, list.length);
+      im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false;
+      if (p.tint) list.forEach((o, i) => im.setColorAt(i, new THREE.Color(o.color)));
+      scene.add(im); meshes.push(im);
+      list.forEach((o, i) => (o.slots = o.slots || []).push([im, i]));
+    });
+    if (T.screen && screens) {
+      // one mesh per thumbnail for this device type
+      const byTex = {};
+      list.forEach(o => (byTex[o.tex] = byTex[o.tex] || []).push(o));
+      for (const t in byTex) {
+        const im = new THREE.InstancedMesh(T.screen, screens(T, +t), byTex[t].length);
+        im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false;
+        scene.add(im); meshes.push(im);
+        byTex[t].forEach((o, i) => o.slots.push([im, i]));
+      }
+    }
+  }
+  return meshes;
+}
+
+function lights(scene) {
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6a5cff, 2.1));
+  const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(5, 8, 10); scene.add(key);
+  const pink = new THREE.DirectionalLight(0xff6ac1, 1.4); pink.position.set(-8, -4, 6); scene.add(pink);
+  const cyan = new THREE.DirectionalLight(0x6ae8ff, 1.0); cyan.position.set(8, -6, -4); scene.add(cyan);
+}
+
+/* ---------------- HERO ---------------- */
+function hero(types) {
+  const host = document.getElementById("hero3d");
+  if (!host) return;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.appendChild(renderer.domElement);
-
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0000e8, 12, 58);
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 140);
+  const camera = new THREE.PerspectiveCamera(45, 1, .1, 140);
   const world = new THREE.Group(); scene.add(world);
+  lights(scene);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1aff, 2.0));
-  const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(5, 8, 10); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9fb4ff, 1.6); rim.position.set(-8, -4, -6); scene.add(rim);
-
-  const ids = ["AXalds_rmyE", "h7-2eXjbsDc", "AzRiiFb6280", "RqKsiFO0WaE", "joESQvYVZ-k", "n8U7gz6RrcQ",
-    "G0zFtEDwMEA", "rxSHWOfRCD8", "BuTPC0dPAds", "GttJwAdVTwM", "k_imUIoZ7P0", "zdxdfsjBAWM",
-    "1lJpSJ4g43w", "SOdhQbEuByo", "gd556LJOj8M", "MSj6Ix7vKjE"];
   const loader = new THREE.TextureLoader(); loader.setCrossOrigin("anonymous");
-
-  function rounded(w, h, r) {
-    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-    return s;
-  }
-  function screenGeo(w, h, r) {
-    const g = new THREE.ShapeGeometry(rounded(w, h, r), 4);
-    const uv = g.attributes.uv, p = g.attributes.position;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5);
-    g.translate(0, 0, .05);
-    return g;
-  }
-  const SHAPES = [
-    { w: 1.5, h: 2.75, r: .22 },  // phone
-    { w: 2.6, h: 1.55, r: .16 },  // screen
-    { w: 1.9, h: 1.9, r: .2 }     // square post
-  ].map(s => {
-    const body = new THREE.ExtrudeGeometry(rounded(s.w, s.h, s.r),
-      { depth: .14, bevelEnabled: true, bevelThickness: .04, bevelSize: .04, bevelSegments: 1, curveSegments: 4 });
-    body.translate(0, 0, -.14);
-    return { ...s, body, screen: screenGeo(s.w - .14, s.h - .14, s.r * .7) };
-  });
-
-  const std = (color, rough, metal) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
-  const bodyMats = [std(0xffffff, .3, .05), std(0xccdbff, .32, .1), std(0x15151c, .4, .5), std(0x3a3aff, .35, .2)];
-
-  const screenMats = SHAPES.map(s => ids.map(id => {
-    const m = new THREE.MeshBasicMaterial({ color: 0x0c0c55 });
-    loader.load(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, tex => {
+  const cache = {};
+  const screens = (T, t) => {
+    const key = T.w + "_" + t;
+    if (cache[key]) return cache[key];
+    const m = new THREE.MeshBasicMaterial({ color: 0x1b1b6e });
+    loader.load(`https://i.ytimg.com/vi/${IDS[t]}/hqdefault.jpg`, tex => {
       tex.colorSpace = THREE.SRGBColorSpace;
-      const sa = (s.w - .14) / (s.h - .14);
+      const sa = (T.w - .16) / (T.h - .16);
       if (sa < 4 / 3) { const rx = sa / (4 / 3); tex.repeat.set(rx, 1); tex.offset.set((1 - rx) / 2, 0); }
       else { const ry = Math.min(.75, (4 / 3) / sa); tex.repeat.set(1, ry); tex.offset.set(0, (1 - ry) / 2); }
       m.map = tex; m.color.set(0xffffff); m.needsUpdate = true;
     });
-    return m;
-  }));
+    return (cache[key] = m);
+  };
 
-  // ---- the field ----
-  const COUNT = mobile ? 240 : 600;
+  const MIX = ["phone", "phone", "screen", "post", "heart", "star", "play", "camera", "ring", "clapper", "phone", "heart", "star", "play"];
+  const COUNT = mobile ? 230 : 620;
   const aspect = innerWidth / innerHeight;
-  const sx = aspect < .8 ? .42 : 1, sy = aspect < .8 ? 1.35 : 1;   // portrait screens: narrower, taller field
+  const sx = aspect < .8 ? .42 : 1, sy = aspect < .8 ? 1.35 : 1;
   const objs = [];
   for (let i = 0; i < COUNT; i++) {
     let x, y, z;
     do {
       z = 9 - Math.pow(Math.random(), .8) * 62;
-      const spread = 1 + (9 - z) / 30;           // wider further back so the edges stay full
+      const spread = 1 + (9 - z) / 30;
       x = (Math.random() - .5) * 34 * spread * sx;
       y = (Math.random() - .5) * 20 * spread * sy;
-    } while (Math.abs(x) < 6.8 * sx && Math.abs(y) < 2.8 && z > -8); // clear lane for the headline
+    } while (Math.abs(x) < 7 * sx && Math.abs(y) < 3 && z > -8);
+    const type = MIX[i % MIX.length];
     objs.push({
-      shape: i % 3, body: Math.floor(Math.random() * 4), tex: i % ids.length,
-      home: new THREE.Vector3(x, y, z),
-      size: .7 + Math.random() * .5,
+      type, tex: i % IDS.length, color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+      home: new THREE.Vector3(x, y, z), size: (type === "phone" || type === "screen" || type === "post" ? .75 : .6) + Math.random() * .45,
       rot: new THREE.Euler((Math.random() - .5) * 1.5, (Math.random() - .5) * 2, (Math.random() - .5) * .9),
-      spin: (Math.random() - .5) * .4, bob: Math.random() * Math.PI * 2, delay: Math.random() * .7,
+      spin: (Math.random() - .5) * .6, bob: Math.random() * Math.PI * 2, delay: Math.random() * .7,
       push: new THREE.Vector3(), pos: new THREE.Vector3()
     });
   }
+  const meshes = instanceSet(world, types, objs, screens);
+  meshes.forEach(m => m.instanceColor && (m.instanceColor.needsUpdate = true));
 
-  const bodyIM = {}, screenIM = {};
-  const countBy = fn => objs.reduce((m, o) => (m[fn(o)] = (m[fn(o)] || 0) + 1, m), {});
-  const bc = countBy(o => o.shape + "_" + o.body), sc = countBy(o => o.shape + "_" + o.tex);
-  const make = (geo, mat, n, bag, k) => {
-    const im = new THREE.InstancedMesh(geo, mat, n);
-    im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; im.userData.n = 0;
-    world.add(im); bag[k] = im;
-  };
-  for (const k in bc) { const [s, b] = k.split("_").map(Number); make(SHAPES[s].body, bodyMats[b], bc[k], bodyIM, k); }
-  for (const k in sc) { const [s, t] = k.split("_").map(Number); make(SHAPES[s].screen, screenMats[s][t], sc[k], screenIM, k); }
-  objs.forEach(o => {
-    const b = bodyIM[o.shape + "_" + o.body], s = screenIM[o.shape + "_" + o.tex];
-    o.bi = [b, b.userData.n++]; o.si = [s, s.userData.n++];
-  });
-  const all = [...Object.values(bodyIM), ...Object.values(screenIM)];
-
-  // ---- pointer ----
-  // target = where the pointer is; cur = smoothed value (time-based, so it feels the same at 60 or 120 fps)
   const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
-  let pointerActive = false, lastMove = -1e9;
+  let lastMove = -1e9;
   addEventListener("pointermove", e => {
     lastMove = performance.now();
     target.x = (e.clientX / innerWidth) * 2 - 1;
     target.y = (e.clientY / innerHeight) * 2 - 1;
-    pointerActive = true;
   }, { passive: true });
-  document.addEventListener("pointerleave", () => { pointerActive = false; });
 
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.fov = w / h < .8 ? 64 : 45;
-    camera.updateProjectionMatrix();
+    camera.aspect = w / h; camera.fov = w / h < .8 ? 64 : 45; camera.updateProjectionMatrix();
   }
   resize(); addEventListener("resize", resize);
 
@@ -146,61 +223,112 @@ function init() {
     if (!visible) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (!reduce) t += dt;
-
-    // no pointer for a while (phones, idle mouse): drift gently on its own
-    if (now - lastMove > 2500) {
-      target.x = Math.sin(t * .35) * .55;
-      target.y = Math.sin(t * .27 + 1) * .35;
-    }
-    // smooth follow: ~90% of the way in 0.35s
+    if (now - lastMove > 2500) { target.x = Math.sin(t * .35) * .55; target.y = Math.sin(t * .27 + 1) * .35; }
     const k = 1 - Math.exp(-dt * 6.5);
-    cur.x += (target.x - cur.x) * k;
-    cur.y += (target.y - cur.y) * k;
+    cur.x += (target.x - cur.x) * k; cur.y += (target.y - cur.y) * k;
 
     const sp = Math.min(1.4, scrollY / innerHeight);
-    // big, obvious parallax: camera swings and the whole field turns with the pointer
     camera.position.set(cur.x * 6, -cur.y * 3.6, 17 - sp * 26);
-    camera.lookAt(cur.x * 1.5, -cur.y * 1, camera.position.z - 18);
-    world.rotation.y = cur.x * .32;
-    world.rotation.x = cur.y * .18;
+    camera.lookAt(cur.x * 1.5, -cur.y, camera.position.z - 18);
+    world.rotation.y = cur.x * .32; world.rotation.x = cur.y * .18;
     world.updateMatrixWorld();
 
-    // pointer ray in world-local space, used to push nearby objects aside
-    ndc.set(cur.x, -cur.y);
-    ray.setFromCamera(ndc, camera);
+    ndc.set(cur.x, -cur.y); ray.setFromCamera(ndc, camera);
     inv.copy(world.matrixWorld).invert();
-    const ro = ray.ray.origin.clone().applyMatrix4(inv);
-    const rd = ray.ray.direction.clone().transformDirection(inv);
+    const ro = ray.ray.origin.clone().applyMatrix4(inv), rd = ray.ray.direction.clone().transformDirection(inv);
+    const active = now - lastMove < 2500, push = 1 - Math.exp(-dt * 8);
 
-    const push = 1 - Math.exp(-dt * 8);
     for (const o of objs) {
-      const kk = Math.min(1, Math.max(0, (now - born) / 1700 - o.delay));
-      const ie = 1 - Math.pow(1 - kk, 4);
+      const kk = Math.min(1, Math.max(0, (now - born) / 1700 - o.delay)), ie = 1 - Math.pow(1 - kk, 4);
       o.pos.set(o.home.x, o.home.y + Math.sin(t * .7 + o.bob) * .3, o.home.z - (1 - ie) * 45);
-
-      // distance from the pointer ray
-      tmp.copy(o.pos).sub(ro);
-      const along = tmp.dot(rd);
-      tmp.addScaledVector(rd, -along);
-      const d = tmp.length();
-      const R = 4.2;
-      if (pointerActive && now - lastMove < 2500 && along > 0 && d < R) {
-        const f = (1 - d / R); tmp.normalize().multiplyScalar(f * f * 3.2);
-        o.push.lerp(tmp, push);
-      } else {
-        o.push.multiplyScalar(1 - push * .6);
-      }
+      tmp.copy(o.pos).sub(ro); const along = tmp.dot(rd); tmp.addScaledVector(rd, -along);
+      const d = tmp.length(), R = 4.2;
+      if (active && along > 0 && d < R) { const f = 1 - d / R; tmp.normalize().multiplyScalar(f * f * 3.2); o.push.lerp(tmp, push); }
+      else o.push.multiplyScalar(1 - push * .6);
       p3.copy(o.pos).add(o.push);
-
       const lean = o.push.length() * .35;
       e3.set(o.rot.x + Math.sin(t * .4 + o.bob) * .15 + lean, o.rot.y + t * o.spin + lean, o.rot.z + Math.cos(t * .3 + o.bob) * .08);
       q.setFromEuler(e3);
       m4.compose(p3, q, s3.setScalar((.15 + ie * .85) * o.size));
-      o.bi[0].setMatrixAt(o.bi[1], m4); o.si[0].setMatrixAt(o.si[1], m4);
+      for (const [im, i] of o.slots) im.setMatrixAt(i, m4);
     }
-    for (const im of all) im.instanceMatrix.needsUpdate = true;
+    for (const m of meshes) m.instanceMatrix.needsUpdate = true;
     renderer.render(scene, camera);
   }
   requestAnimationFrame(frame);
   host.classList.add("on");
+}
+
+/* ---------------- RAILS: stickers down the page margins ---------------- */
+function rails(types) {
+  const canvas = document.getElementById("rails3d");
+  if (!canvas) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -2000, 2000);
+  lights(scene);
+
+  const start = () => document.getElementById("proof").offsetTop;
+  const end = () => document.querySelector(".site-footer").offsetTop;
+  const KINDS = ["heart", "camera", "star", "play", "clapper", "ring", "phone", "heart", "star", "camera", "play", "ring"];
+  const objs = [];
+  const N = mobile ? 14 : 30;
+  for (let i = 0; i < N; i++) {
+    objs.push({
+      type: KINDS[i % KINDS.length], color: PALETTE[i % PALETTE.length], tex: 0,
+      side: i % 2 ? 1 : -1, f: (i + .5) / N, jitter: Math.random(),
+      rot: new THREE.Euler(Math.random() * 1.2 - .6, Math.random() * 2, Math.random() * .8 - .4),
+      spin: (Math.random() - .5) * .9, size: .8 + Math.random() * .5
+    });
+  }
+  const meshes = instanceSet(scene, types, objs, (T) => new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  meshes.forEach(m => m.instanceColor && (m.instanceColor.needsUpdate = true));
+
+  let W = 0, H = 0;
+  function resize() {
+    W = innerWidth; H = innerHeight;
+    renderer.setSize(W, H, false);
+    camera.left = -W / 2; camera.right = W / 2; camera.top = H / 2; camera.bottom = -H / 2; camera.updateProjectionMatrix();
+  }
+  resize(); addEventListener("resize", resize);
+
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+  let last = performance.now(), t = 0, lastY = scrollY, vel = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const a = start(), b = end();
+    const show = scrollY + H > a && scrollY < b;
+    canvas.style.opacity = show ? 1 : 0;
+    if (!show) return;
+    if (!reduce) t += dt;
+    vel += ((scrollY - lastY) / Math.max(dt, .001) - vel) * .1; lastY = scrollY;
+
+    const unit = Math.min(W, 1400) / 26;            // world unit in px
+    const margin = Math.max(60, (W - 1040) / 2);     // free space beside content
+    const span = b - a;
+    for (const o of objs) {
+      const pageY = a + o.f * span + Math.sin(t * .6 + o.jitter * 6) * 18;
+      const y = -(pageY - scrollY - H / 2);
+      const edge = W / 2 - Math.min(margin * .55, 150) + (mobile ? 20 : 0);
+      const x = o.side * (edge - o.jitter * 30);
+      p3.set(x, y, 0);
+      e3.set(o.rot.x + Math.sin(t * .5 + o.jitter * 5) * .2 + vel * .0004, o.rot.y + t * o.spin + scrollY * .002 * o.side, o.rot.z);
+      q.setFromEuler(e3);
+      const sc = unit * o.size * (mobile ? .55 : 1);
+      m4.compose(p3, q, s3.set(sc, sc, sc));
+      for (const [im, i] of o.slots) im.setMatrixAt(i, m4);
+    }
+    for (const m of meshes) m.instanceMatrix.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+
+if (supportsGL()) {
+  const types = buildTypes();
+  hero(types);
+  rails(types);
 }

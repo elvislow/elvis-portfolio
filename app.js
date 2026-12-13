@@ -60,6 +60,7 @@ const IP = [
 ];
 
 const ACCOUNTS = [
+  { icon: "tt", short: "TT", name: "@angbrothersfuneral", desc: "TikTok for Ang Brothers Funeral Services", url: "https://www.tiktok.com/@angbrothersfuneral" },
   { icon: "tt", short: "TT", name: "@seonghoefuneral", desc: "TikTok for Seong Hoe Funeral Service", url: "https://www.tiktok.com/@seonghoefuneral" },
   { icon: "xhs", short: "小红书", name: "拍视频的阿杰", desc: "My own Xiaohongshu account", url: "https://www.xiaohongshu.com/user/profile/633fc41a000000001901d571" }
 ];
@@ -68,8 +69,8 @@ const PRESS = [
   { src: "Mediacorp 8world", title: "马国青年拍出丧礼之美", url: "https://www.facebook.com/share/v/1BUpwg9M9Q/", img: "https://www.orientaldaily.com.my/images/uploads/news/2020/AUG_2020/20200805/200802hy04_(2).jpg", cta: "Watch ↗" },
   { src: "HK01", title: "马来西亚青年定格阴阳的爱", url: "https://www.hk01.com/article/508533", img: "https://cdn.hk01.com/di/media/images/dw/20200808/368819266214039552.jpeg/v5MtRLp9lB111-hN2dOGsmZjw96sj2qOlxPB_pcTwf4?v=w1280r16_9", cta: "Read ↗" },
   { src: "Sin Chew Daily", title: "刘铭杰用影像记下最后告别", url: "https://johor.sinchew.com.my/news/20200819/johor/3108571", img: "https://www.orientaldaily.com.my/storage/resize_cache/images/uploads/news-cover/2020/AUG_2020/20200805/200802hy03_(2).jpg/669ff3e81c5e2ef64084e4ae9186e040.jpg", cta: "Read ↗" },
-  { src: "Oriental Daily", title: "丧礼记录师不忌讳 记下告别最后时光", url: "https://www.orientaldaily.com.my/news/nation/2020/08/06/356046", img: "https://img.sinchew.com.my/2020-08/19/87bbcebc-7bcc-41ae-a751-daf4ec29fe0c_zsize.jpg", cta: "Read ↗" },
-  { src: "Feminine", title: "刘铭杰：从生死之间 体悟绽放生命", url: "https://feminine.com.my/news/%e4%b8%a7%e7%a4%bc%e8%ae%b0%e5%bd%95%e5%b8%88%e5%88%98%e9%93%ad%e6%9d%b0%ef%bc%9a%e4%bb%8e%e7%94%9f%e6%ad%bb%e4%b9%8b%e9%97%b4-%e4%bd%93%e6%82%9f%e7%bb%bd%e6%94%be%e7%94%9f%e5%91%bd/", img: "https://img.sinchew.com.my/2020-08/19/f565e5aa-0404-48b0-8155-29b9bf6dbc25_zsize.jpg", cta: "Read ↗" }
+  { src: "Oriental Daily", title: "丧礼记录师不忌讳 记下告别最后时光", url: "https://www.orientaldaily.com.my/news/nation/2020/08/06/356046", img: "img/press/oriental.jpg", cta: "Read ↗" },
+  { src: "Feminine", title: "刘铭杰：从生死之间 体悟绽放生命", url: "https://feminine.com.my/news/%e4%b8%a7%e7%a4%bc%e8%ae%b0%e5%bd%95%e5%b8%88%e5%88%98%e9%93%ad%e6%9d%b0%ef%bc%9a%e4%bb%8e%e7%94%9f%e6%ad%bb%e4%b9%8b%e9%97%b4-%e4%bd%93%e6%82%9f%e7%bb%bd%e6%94%be%e7%94%9f%e5%91%bd/", img: "img/press/feminine.jpg", cta: "Read ↗" }
 ];
 
 const BTS = [
@@ -93,6 +94,8 @@ function parse(url) {
   if (m) return { kind: "yt", id: m[1], vertical: true };
   m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);
   if (m) return { kind: "yt", id: m[1], vertical: false };
+  m = url.match(/tiktok\.com\/@[\w.]+\/video\/(\d+)/);
+  if (m) return { kind: "tt", id: m[1], vertical: true };
   m = url.match(/instagram\.com\/(reel|p)\/([\w-]+)/);
   if (m) return { kind: "ig", type: m[1], id: m[2], vertical: true };
   return { kind: "link" };
@@ -106,10 +109,16 @@ function tile([title, url], tag) {
       <span class="t-play"></span>
       <span class="t-meta"><span class="t-tag">${tag}</span><span class="t-title">${esc(title)}</span></span></button>`;
   }
+  if (v.kind === "ig") {
+    return `<button class="tile" data-url="${esc(url)}" aria-label="Play ${esc(title)}">
+      <img src="img/ig/${v.id}.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="t-play"></span>
+      <span class="t-meta"><span class="t-tag">INSTAGRAM REEL</span><span class="t-title">${esc(title)}</span></span></button>`;
+  }
   return `<button class="tile ig" data-url="${esc(url)}" aria-label="Play ${esc(title)}">
     <span class="t-quote">“${esc(title)}”</span>
     <span class="t-play"></span>
-    <span class="t-meta"><span class="t-tag">INSTAGRAM REEL</span></span></button>`;
+    <span class="t-meta"><span class="t-tag">${v.kind === "tt" ? "TIKTOK" : "VIDEO"}</span></span></button>`;
 }
 
 /* work tabs */
@@ -120,25 +129,26 @@ function showWork(i) {
   [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
   document.getElementById("workNote").textContent = w.note;
   document.getElementById("workFile").textContent = w.file;
-  grid.className = "grid" + (w.wide ? " wide" : "");
-  grid.innerHTML = w.items.map(it => tile(it, w.wide ? "YOUTUBE" : "SHORT")).join("");
+  grid.className = "grid stagger" + (w.wide ? " wide" : "") + (grid.classList.contains("in") ? " in" : "");
+  grid.innerHTML = w.items.map(it => tile(it, w.wide ? "YOUTUBE" : (/instagram/.test(it[1]) ? "REEL" : "SHORT"))).join("");
+  if (grid.classList.contains("in")) { grid.classList.remove("in"); void grid.offsetWidth; grid.classList.add("in"); }
 }
 tabs.innerHTML = WORK.map(w => `<button role="tab" aria-selected="false">${w.label}<span>${w.items.length}</span></button>`).join("");
 [...tabs.children].forEach((b, i) => b.addEventListener("click", () => showWork(i)));
 showWork(0);
 
 /* IP */
-document.getElementById("ipGrid").className = "grid ip";
+document.getElementById("ipGrid").className = "grid ip stagger";
 document.getElementById("ipGrid").innerHTML = IP.map(it => tile(it, "CREATOR IP")).join("");
 document.getElementById("accounts").innerHTML = ACCOUNTS.map(a => `
-  <a class="acct reveal" href="${a.url}" target="_blank" rel="noopener">
+  <a class="acct" href="${a.url}" target="_blank" rel="noopener">
     <span class="ico ${a.icon}">${a.short}</span>
     <span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></span>
     <span class="go">↗</span></a>`).join("");
 
 /* press */
 document.getElementById("pressList").innerHTML = PRESS.map(p => `
-  <a class="press-card reveal" href="${p.url}" target="_blank" rel="noopener">
+  <a class="press-card" href="${p.url}" target="_blank" rel="noopener">
     <div class="thumb"><img src="${p.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="src">${esc(p.src)}</span></div>
     <div class="body"><h3>${esc(p.title)}</h3><span class="more">${p.cta}</span></div></a>`).join("");
 
@@ -160,6 +170,9 @@ function openVideo(url) {
   } else if (v.kind === "ig") {
     box.classList.add("ig");
     box.innerHTML = `<iframe src="https://www.instagram.com/${v.type}/${v.id}/embed" allow="autoplay; encrypted-media" title="Instagram video"></iframe>`;
+  } else if (v.kind === "tt") {
+    box.classList.add("ig");
+    box.innerHTML = `<iframe src="https://www.tiktok.com/embed/v2/${v.id}" allow="autoplay; encrypted-media; fullscreen" title="TikTok video"></iframe>`;
   } else { window.open(url, "_blank"); return; }
   ext.href = url;
   modal.classList.add("open");
@@ -180,7 +193,38 @@ addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.con
 
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".reveal,.lines").forEach(el => io.observe(el));
+document.querySelectorAll(".reveal,.lines,.stagger").forEach(el => io.observe(el));
+
+/* footer marquee */
+const fm = document.getElementById("footMarquee");
+if (fm) { const r = BRANDS.map(b => `<span>${esc(b)}</span>`).join(""); fm.innerHTML = r + r; }
+
+/* scroll-driven: proof cards fan out from a stack, work panels grow in */
+const fan = document.querySelector("[data-fan]");
+const panels = [...document.querySelectorAll('[data-scrub="panel"]')];
+const fanBase = [[-2.2, 36], [1.2, 0], [-1, 24]];
+function scrub() {
+  const vh = innerHeight;
+  if (fan && innerWidth > 860) {
+    const r = fan.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .75)));
+    const e = 1 - Math.pow(1 - p, 3);
+    [...fan.children].forEach((c, i) => {
+      const dx = (1 - i) * (1 - e) * 105;           // stacked in the middle, then spread
+      const rot = fanBase[i][0] * e + (i - 1) * 9 * (1 - e);
+      c.style.transform = `translate(${dx}%, ${fanBase[i][1] * e + (1 - e) * 60}px) rotate(${rot}deg)`;
+      c.style.opacity = .2 + .8 * Math.min(1, p * 1.6);
+    });
+  }
+  panels.forEach(el => {
+    const r = el.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .6)));
+    const e = 1 - Math.pow(1 - p, 3);
+    el.style.transform = `perspective(1200px) rotateX(${(1 - e) * 14}deg) scale(${.9 + .1 * e})`;
+  });
+  requestAnimationFrame(scrub);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(scrub);
 
 /* active dock item */
 const links = [...document.querySelectorAll(".pill a")];
@@ -221,7 +265,7 @@ if (loader) {
 
 /* 3D tilt on cards (desktop pointers only) */
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll(".case, .step, .press-card, .acct, .panel-frame").forEach(el => {
+  document.querySelectorAll(".step, .press-card, .acct").forEach(el => {
     el.classList.add("tilt");
     const max = el.classList.contains("panel-frame") ? 3 : 9;
     let base = "";
