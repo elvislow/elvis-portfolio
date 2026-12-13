@@ -738,6 +738,20 @@
   }
   .case-num{font-variant-numeric:tabular-nums}
   html,body{overflow-x:clip}
+  .techtext{position:relative;margin:10px calc(-1*clamp(20px,4vw,40px)) 0;padding:3vw clamp(12px,3vw,40px) 0;cursor:grab;touch-action:pan-y;user-select:none}
+  .techtext:active{cursor:grabbing}
+  .tt-svg{display:block;width:100%;height:auto;overflow:visible}
+  .tt-l{cursor:grab}
+  .tt-stroke,.tt-ghost{font-family:"Inter Tight",var(--display),sans-serif;font-weight:800;letter-spacing:0}
+  .tt-stroke{fill:none;stroke-width:3;stroke-dasharray:12 6;vector-effect:non-scaling-stroke}
+  .tt-ghost{fill:rgba(242,64,182,.06)}
+  .tt-l:hover .tt-ghost{fill:rgba(242,64,182,.16)}
+  .tt-sel{pointer-events:none;transition:opacity .2s}
+  .tt-box{fill:none;stroke:#f240b6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+  .tt-h{fill:#fff;stroke:#f240b6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+  .tt-tag{fill:#f240b6}
+  .tt-tagtx{fill:#fff;font:600 20px "JetBrains Mono",monospace;text-anchor:middle}
+  .tt-hint{position:absolute;right:clamp(20px,4vw,40px);top:0;font:12px "JetBrains Mono",monospace;opacity:.5;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -1018,6 +1032,7 @@
     <nav><p>Accounts</p><a href="https://www.xiaohongshu.com/user/profile/633fc41a000000001901d571" target="_blank" rel="noopener">Xiaohongshu</a><a href="https://www.tiktok.com/@angbrothersfuneral" target="_blank" rel="noopener">Ang Brothers TikTok</a><a href="https://www.tiktok.com/@seonghoefuneral" target="_blank" rel="noopener">Seong Hoe TikTok</a></nav>
   </div>
   <div class="foot-mq"><div class="foot-mq-track" id="footMarquee"></div></div>
+  <div class="techtext" id="techText" data-text="ELVIS"><span class="tt-hint">// DRAG ME · CLICK ME</span></div>
   <div class="foot-base"><span>© 2026 Elvis Low</span><span>SINGAPORE // MALAYSIA</span></div>
 </footer>
 
@@ -1029,6 +1044,7 @@
 </div>
 
 <script src="app.js"></script>
+<script src="techtext.js" defer></script>
 <script type="module" src="hero3d.js"></script>
 </body>
 </html>
