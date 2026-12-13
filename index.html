@@ -622,6 +622,122 @@
   @media (max-width:760px){.sites{grid-template-columns:1fr}.site-info{flex-direction:column;align-items:flex-start}.site-info ul{justify-content:flex-start;max-width:none}}
   .cta h2 em{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--lime)!important}
   .hero3d.on{opacity:.7}
+
+  /* =================== v7: presentation upgrades =================== */
+  .sec .sec-head{max-width:900px}
+  .bigword{display:none}
+
+  /* hero tags: free-floating near the words, only where there is room */
+  .hx-tag{position:fixed;display:none}
+  @media (min-width:1180px){
+    .hero-center .hx-tag{position:absolute;display:block;translate:none}
+    .hx-tag-l{left:auto;right:calc(100% + 2.2vw);top:.2em}
+    .hx-tag-r{left:calc(100% + 2vw);top:.15em}
+    .hx-tag-l2{left:auto;right:calc(100% + 2.4vw);top:.35em}
+  }
+
+  /* WORK: stage + rail */
+  .stage-wrap{background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(242,64,182,.14)}
+  .stage{position:relative;aspect-ratio:16/8;border-radius:14px;overflow:hidden;background:#07060b;cursor:pointer}
+  .stage-bg{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(28px) saturate(1.4) brightness(.55);transform:scale(1.1);transition:background-image .4s}
+  .stage-media{position:absolute;inset:0;display:grid;place-items:center}
+  .stage-media .poster{position:relative;height:100%;max-width:100%;aspect-ratio:var(--ar,16/9);background:center/cover no-repeat;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:transform .8s var(--ease)}
+  .stage:hover .poster{transform:scale(1.02)}
+  .stage-media .big-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:rgba(242,64,182,.9);box-shadow:0 0 0 10px rgba(242,64,182,.25),0 10px 40px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .3s var(--ease)}
+  .stage:hover .big-play{transform:scale(1.08)}
+  .big-play::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+  .stage-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .stage-media iframe.v{left:50%;width:auto;aspect-ratio:9/16;translate:-50% 0}
+  .stage-info{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 20px;background:linear-gradient(transparent,rgba(5,4,10,.9));pointer-events:none;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .stage.playing .stage-info{display:none}
+  .stage-tag{font-family:var(--mono);font-size:11px;color:#0a090f;background:var(--lime);padding:4px 8px;border-radius:5px}
+  .stage-info h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,40px);line-height:1.05;flex:1;min-width:60%}
+  .stage-count{font-family:var(--mono);font-size:12px;color:#c9c3d6}
+  .rail-head{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 10px;font-family:var(--mono);font-size:12px;color:#ff7fd1}
+  .rail-arrows button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:#fff;cursor:pointer;margin-left:6px;transition:background .2s}
+  .rail-arrows button:hover{background:var(--g3)}
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 10px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .tile{flex:none;width:clamp(150px,17vw,210px);scroll-snap-align:start}
+  .rail.wide .tile{width:clamp(220px,26vw,320px);aspect-ratio:16/10}
+  .rail .tile.on{outline:2px solid var(--lime);outline-offset:3px}
+  .tile:hover img{filter:saturate(1.2) brightness(1.08)}
+
+  /* pinned horizontal sections */
+  .hsec{padding:0!important}
+  .hpin{position:relative}
+  .hpin-inner{position:sticky;top:0;height:100vh;display:flex;align-items:center;gap:clamp(30px,5vw,70px);overflow:hidden;padding:0 0 0 clamp(20px,6vw,90px)}
+  .hpin-head{flex:none;width:min(380px,32vw);position:relative;z-index:2}
+  .hpin-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.6vw,80px);line-height:.96;letter-spacing:-.02em}
+  .hpin-head p{color:#c9c3d6;margin-top:16px;font-size:16px}
+  .hpin-progress{margin-top:26px;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+  .hpin-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f240b6,#c58bff)}
+  .htrack{display:flex;gap:22px;align-items:center;will-change:transform;padding-right:10vw}
+  #ip .htrack .tile{flex:none;width:clamp(220px,19vw,280px);aspect-ratio:9/16}
+  .pstep{flex:none;width:clamp(300px,30vw,420px);min-height:440px;padding:34px 30px;border-radius:24px;background:var(--card);border:1px solid var(--line2);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .pstep::before{content:"";position:absolute;inset:auto -30% -40% -30%;height:60%;background:radial-gradient(closest-side,rgba(242,64,182,.25),transparent)}
+  .pstep-ico{width:170px;height:170px;object-fit:contain;margin:-10px 0 10px -16px;animation:floaty 4.5s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+  .pstep:nth-child(2) .pstep-ico{animation-delay:-1.2s}.pstep:nth-child(3) .pstep-ico{animation-delay:-2.4s}.pstep:nth-child(4) .pstep-ico{animation-delay:-3.4s}
+  @keyframes floaty{50%{transform:translateY(-12px) rotate(-4deg)}}
+  .pstep .n{font-family:var(--mono);font-size:12px;color:#ff7fd1;margin-top:auto}
+  .pstep h3{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;margin:8px 0 12px}
+  .pstep p{color:#b9b2c9;font-size:16px;position:relative}
+  #process .hpin-inner{background:var(--black2)}
+  .ip-accts{padding-top:20px;padding-bottom:clamp(70px,9vw,120px)}
+  @media (max-width:860px){
+    .hpin{height:auto!important}
+    .hpin-inner{position:relative;height:auto;flex-direction:column;align-items:stretch;padding:80px 0 50px}
+    .hpin-head{width:auto;padding:0 20px}
+    .hpin-progress{display:none}
+    .htrack{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 16px;scrollbar-width:none}
+    .htrack::-webkit-scrollbar{display:none}
+    .htrack>*{scroll-snap-align:center}
+    #ip .htrack .tile{width:62vw}
+    .pstep{width:78vw;min-height:380px}
+  }
+
+  /* websites slideshow */
+  .site-shot.slides{position:relative}
+  .site-shot.slides img{position:absolute;inset:0;opacity:0;transform:translateY(8%) scale(1.02);transition:opacity .6s var(--ease),transform .9s var(--ease)}
+  .site-shot.slides img.on{opacity:1;transform:none}
+  .site-shot.slides img.out{opacity:0;transform:translateY(-8%)}
+  .site-dots{position:absolute;right:12px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:6px;z-index:2}
+  .site-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .3s}
+  .site-dots i.on{background:var(--g1);height:18px;border-radius:4px}
+  .site-hint{position:absolute;left:12px;bottom:12px;z-index:2;font-family:var(--mono);font-size:11px;background:rgba(10,9,15,.75);padding:5px 9px;border-radius:6px;color:#fff;opacity:1;transition:opacity .3s}
+  .site:hover .site-hint{opacity:0}
+  @media (hover:none){.site-hint{display:none}}
+
+  /* filmstrip */
+  .film{position:relative;padding:26px 0;background:#050408;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);overflow:hidden;cursor:grab;user-select:none}
+  .film:active{cursor:grabbing}
+  .film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#2a2535 10px 26px,transparent 26px 36px);opacity:.9}
+  .film::before{top:6px}.film::after{bottom:6px}
+  .film-track{display:flex;gap:10px;width:max-content;padding:0 20px;will-change:transform}
+  .film-track img{height:clamp(200px,30vw,340px);width:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;pointer-events:none;filter:saturate(.95);transition:filter .3s}
+  .film-track img:hover{filter:saturate(1.2)}
+  .film-hint{text-align:center;font-family:var(--mono);font-size:12px;color:#8e86a2;margin-top:14px}
+  #bts{padding-bottom:clamp(70px,9vw,120px)}
+
+  /* about */
+  .about-grid2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:start;position:relative;z-index:2}
+  .about-photo{position:sticky;top:90px;border-radius:20px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px var(--line2)}
+  .about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .about-photo figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:11px;background:var(--lime);color:#0a090f;padding:4px 8px;border-radius:5px}
+  .about-grid2 h2{margin-bottom:24px}
+  .read-more{display:none;background:none;border:1px solid var(--line2);color:#fff;border-radius:999px;padding:9px 16px;font:500 14px var(--sans);cursor:pointer;margin-top:4px}
+  .pull{font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);line-height:1.15;margin:30px 0 10px;padding-left:20px;border-left:3px solid var(--g1)}
+  .pull em{background:var(--gtext);-webkit-background-clip:text;background-clip:text;color:transparent}
+  @media (max-width:860px){
+    .about-grid2{grid-template-columns:1fr}
+    .about-photo{position:relative;top:0;max-width:340px}
+    .about-text .more-hide{display:none}
+    .about-text.open .more-hide{display:block}
+    .read-more{display:inline-block}
+    .about-text.open .read-more{display:none}
+  }
+  .case-num{font-variant-numeric:tabular-nums}
+  html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -694,7 +810,7 @@
         <div class="case-body">
           <div class="quote-mark">//</div>
           <p class="case-lead">Hustle Singapore, as their only content creator:</p>
-          <p class="case-big">Instagram went from <span class="case-num">8,000</span> to <span class="case-num">48,000+</span> followers.</p>
+          <p class="case-big">Instagram went from <span class="case-num" data-count="8000">8,000</span> to <span class="case-num" data-count="48000" data-suffix="+">48,000+</span> followers.</p>
           <div class="case-foot"><span>Hustle Singapore</span><span>Growth</span></div>
         </div>
       </article>
@@ -703,7 +819,7 @@
         <div class="case-body">
           <div class="quote-mark">//</div>
           <p class="case-lead">Reels and Shorts for brands and creators:</p>
-          <p class="case-big">Several videos past <span class="case-num">1 million</span> views.</p>
+          <p class="case-big">Several videos past <span class="case-num" data-count="1000000">1,000,000</span> views.</p>
           <div class="case-foot"><span>Short-form</span><span>Reach</span></div>
         </div>
       </article>
@@ -712,13 +828,18 @@
         <div class="case-body">
           <div class="quote-mark">//</div>
           <p class="case-lead">My documentary work on funerals:</p>
-          <p class="case-big">Covered by media in <span class="case-num">4</span> places: Singapore, Malaysia, Hong Kong and Taiwan.</p>
+          <p class="case-big">Covered by media in <span class="case-num" data-count="4">4</span> places: Singapore, Malaysia, Hong Kong and Taiwan.</p>
           <div class="case-foot"><span>Documentary</span><span>Press</span></div>
         </div>
       </article>
     </div>
   </div>
 </section>
+
+<!-- MARQUEE -->
+<div class="marquee sec-ink" aria-label="Brands I've made content for">
+  <div class="marquee-track" id="marquee"></div>
+</div>
 
 <!-- WORK -->
 <section id="work" class="sec c-yellow">
@@ -729,28 +850,35 @@
     </div>
     <div class="tabs" role="tablist" aria-label="Work categories" id="workTabs"></div>
     <p class="tab-note" id="workNote"></p>
-    <div class="panel-frame reveal" data-scrub="panel">
-      <div class="panel-inner">
-        <div class="tabbar"><span class="arr">↳</span><span id="workFile">commercial.film</span><span>[✳]</span></div>
-        <div class="grid stagger" id="workGrid"></div>
+    <div class="stage-wrap reveal" data-scrub="panel">
+      <div class="stage" id="stage">
+        <div class="stage-bg" id="stageBg"></div>
+        <div class="stage-media" id="stageMedia"></div>
+        <div class="stage-info">
+          <span class="stage-tag" id="stageTag"></span>
+          <h3 id="stageTitle"></h3>
+          <span class="stage-count" id="stageCount"></span>
+        </div>
       </div>
+      <div class="rail-head"><span>// UP NEXT</span><div class="rail-arrows"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></div></div>
+      <div class="rail" id="workRail"></div>
     </div>
   </div>
 </section>
 
 <!-- IP -->
-<section id="ip" class="sec c-lime">
-  <div class="wrap">
-    <div class="sec-head lines">
-      <h2><span class="ln"><span>Creator <em>IP</em></span></span></h2>
-      <p><span class="ln"><span style="--r:1">Personal brands people follow on purpose. I build the format, film the episodes and keep the series going, for founders, creators and small businesses.</span></span></p>
-    </div>
-    <div class="panel-frame reveal" data-scrub="panel">
-      <div class="panel-inner">
-        <div class="tabbar"><span class="arr">↳</span><span>creator.ip</span><span>[✳]</span></div>
-        <div class="grid stagger" id="ipGrid"></div>
+<section id="ip" class="sec hsec">
+  <div class="hpin">
+    <div class="hpin-inner">
+      <div class="hpin-head lines">
+        <h2><span class="ln"><span>Creator <em>IP</em></span></span></h2>
+        <p><span class="ln"><span style="--r:1">Personal brands people follow on purpose. I build the format, film the episodes and keep the series going, for founders, creators and small businesses.</span></span></p>
+        <div class="hpin-progress"><i id="ipBar"></i></div>
       </div>
+      <div class="htrack" id="ipGrid"></div>
     </div>
+  </div>
+  <div class="wrap ip-accts">
     <p class="sub-label reveal">// ACCOUNTS I RUN RIGHT NOW</p>
     <div class="accounts stagger" id="accounts"></div>
   </div>
@@ -767,17 +895,17 @@
     <div class="sites stagger">
       <a class="site site-big" href="https://www.seonghoefuneralservice.com/" target="_blank" rel="noopener">
         <div class="site-bar"><i></i><i></i><i></i><span>seonghoefuneralservice.com</span><b>↗</b></div>
-        <div class="site-shot"><img src="img/web/seonghoe.jpg" alt="Seong Hoe Funeral Service website homepage" loading="lazy"></div>
+        <div class="site-shot slides"><img src="img/web/seonghoe-0.jpg" alt="Seong Hoe Funeral Service website, page 1" loading="lazy"><img src="img/web/seonghoe-1.jpg" alt="Seong Hoe Funeral Service website, page 2" loading="lazy"><img src="img/web/seonghoe-2.jpg" alt="Seong Hoe Funeral Service website, page 3" loading="lazy"><img src="img/web/seonghoe-3.jpg" alt="Seong Hoe Funeral Service website, page 4" loading="lazy"><span class="site-dots"><i></i><i></i><i></i><i></i></span><span class="site-hint">Hover to browse</span></div>
         <div class="site-info"><div><h3>Seong Hoe Funeral Service</h3><p>24-hour funeral service in Batu Pahat with three branches.</p></div><ul><li>中文 / EN</li><li>Customs guides</li><li>Local SEO</li></ul></div>
       </a>
       <a class="site" href="https://www.hibeautylounge.com/" target="_blank" rel="noopener">
         <div class="site-bar"><i></i><i></i><i></i><span>hibeautylounge.com</span><b>↗</b></div>
-        <div class="site-shot"><img src="img/web/hibeauty.jpg" alt="HI Beauty Lounge website homepage" loading="lazy"></div>
+        <div class="site-shot slides"><img src="img/web/hibeauty-0.jpg" alt="HI Beauty Lounge website, page 1" loading="lazy"><img src="img/web/hibeauty-1.jpg" alt="HI Beauty Lounge website, page 2" loading="lazy"><img src="img/web/hibeauty-2.jpg" alt="HI Beauty Lounge website, page 3" loading="lazy"><span class="site-dots"><i></i><i></i><i></i></span><span class="site-hint">Hover to browse</span></div>
         <div class="site-info"><div><h3>HI Beauty Lounge</h3><p>Three-storey beauty salon in Batu Pahat.</p></div><ul><li>中文 / EN / BM</li><li>Skin quiz</li><li>WhatsApp booking</li></ul></div>
       </a>
       <a class="site" href="https://www.vvipmsia.com/" target="_blank" rel="noopener">
         <div class="site-bar"><i></i><i></i><i></i><span>vvipmsia.com</span><b>↗</b></div>
-        <div class="site-shot"><img src="img/web/vvip.jpg" alt="VVIP MSIA website homepage" loading="lazy"></div>
+        <div class="site-shot slides"><img src="img/web/vvip-0.jpg" alt="VVIP MSIA website, page 1" loading="lazy"><img src="img/web/vvip-1.jpg" alt="VVIP MSIA website, page 2" loading="lazy"><img src="img/web/vvip-2.jpg" alt="VVIP MSIA website, page 3" loading="lazy"><img src="img/web/vvip-3.jpg" alt="VVIP MSIA website, page 4" loading="lazy"><span class="site-dots"><i></i><i></i><i></i><i></i></span><span class="site-hint">Hover to browse</span></div>
         <div class="site-info"><div><h3>VVIP MSIA</h3><p>Bodyguard and chauffeur company covering Malaysia and Thailand.</p></div><ul><li>EN / 中文</li><li>KL service pages</li><li>WhatsApp enquiry form</li></ul></div>
       </a>
     </div>
@@ -785,17 +913,20 @@
 </section>
 
 <!-- PROCESS -->
-<section id="process" class="sec c-purple">
-  <div class="wrap">
-    <div class="sec-head lines">
-      <h2><span class="ln"><span>How a project <em>runs</em></span></span></h2>
-      <p><span class="ln"><span style="--r:1">You talk to one person the whole way through.</span></span></p>
-    </div>
-    <div class="steps stagger">
-      <div class="step"><div class="n">01 / PLAN</div><h3>Plan</h3><p>We agree on who the video is for and what they should do after watching. Then I write the hooks and the script.</p></div>
-      <div class="step"><div class="n">02 / SHOOT</div><h3>Shoot</h3><p>I direct and film it myself, on location or in studio, with the people who know your product best.</p></div>
-      <div class="step"><div class="n">03 / EDIT</div><h3>Edit</h3><p>Cut for the platform it lives on. Vertical for Reels and TikTok, wide for YouTube and ads.</p></div>
-      <div class="step"><div class="n">04 / POST</div><h3>Post &amp; learn</h3><p>Captions, covers and posting. I check what people watched and use it to make the next one better.</p></div>
+<section id="process" class="sec hsec">
+  <div class="hpin">
+    <div class="hpin-inner">
+      <div class="hpin-head lines">
+        <h2><span class="ln"><span>How a project <em>runs</em></span></span></h2>
+        <p><span class="ln"><span style="--r:1">You talk to one person the whole way through.</span></span></p>
+        <div class="hpin-progress"><i></i></div>
+      </div>
+      <div class="htrack">
+        <article class="pstep"><img class="pstep-ico" src="img/icon-clapper.png" alt="" loading="lazy"><div class="n">01 / PLAN</div><h3>Plan</h3><p>We agree on who the video is for and what they should do after watching. Then I write the hooks and the script.</p></article>
+        <article class="pstep"><img class="pstep-ico" src="img/icon-camera.png" alt="" loading="lazy"><div class="n">02 / SHOOT</div><h3>Shoot</h3><p>I direct and film it myself, on location or in studio, with the people who know your product best.</p></article>
+        <article class="pstep"><img class="pstep-ico" src="img/icon-reel.png" alt="" loading="lazy"><div class="n">03 / EDIT</div><h3>Edit</h3><p>Cut for the platform it lives on. Vertical for Reels and TikTok, wide for YouTube and ads.</p></article>
+        <article class="pstep"><img class="pstep-ico" src="img/icon-phone.png" alt="" loading="lazy"><div class="n">04 / POST</div><h3>Post &amp; learn</h3><p>Captions, covers and posting. I check what people watched and use it to make the next one better.</p></article>
+      </div>
     </div>
   </div>
 </section>
@@ -819,19 +950,27 @@
       <p><span class="ln"><span style="--r:1">On set, on location, usually holding the camera myself.</span></span></p>
     </div>
   </div>
-  <div class="bts" id="bts-strip"></div>
+  <div class="film" id="film"><div class="film-track" id="bts-strip"></div></div>
+  <p class="film-hint">← drag →</p>
 </section>
 
 <!-- ABOUT -->
-<section class="sec c-coral about" id="about">
-  <div class="wrap about-grid">
-    <h2 class="lines"><span class="ln"><span>Hi, I'm Elvis.</span></span><span class="ln"><span style="--r:1">I make content</span></span><span class="ln"><span style="--r:2"><em>people choose to watch.</em></span></span></h2>
-    <div class="about-text reveal">
-      <p>I studied in Taiwan and started out as a director, mostly on documentaries. One of them, about photographing funerals, ended up in the news in Singapore, Malaysia, Hong Kong and Taiwan.</p>
-      <p>Since then I've spent 8 years making content for retail, F&amp;B, fashion, automotive and agencies. At Hustle Singapore I ran social on my own. Instagram grew from 8,000 to over 48,000 followers, several videos crossed a million views, and I helped launch the in-house Creative Studio, which took on clients like Hyundai and McLaren.</p>
-      <p>I've also co-founded a café that grew to RM900k in yearly sales. So I know what it's like on the other side, when you need the content to actually sell something.</p>
-      <p class="last">Big campaign or 30-second Reel, the brief I give myself is the same: make something people actually want to watch.</p>
-      <div class="caps">
+<section class="sec about" id="about">
+  <div class="wrap about-grid2">
+    <figure class="about-photo reveal">
+      <img src="img/press/feminine.jpg" alt="Elvis Low holding a camera on set" loading="lazy">
+      <figcaption>// ON SET</figcaption>
+    </figure>
+    <div>
+      <h2 class="lines"><span class="ln"><span>Hi, I'm Elvis.</span></span><span class="ln"><span style="--r:1">I make content</span></span><span class="ln"><span style="--r:2"><em>people choose to watch.</em></span></span></h2>
+      <div class="about-text reveal" id="aboutText">
+        <p>I studied in Taiwan and started out as a director, mostly on documentaries. One of them, about photographing funerals, ended up in the news in Singapore, Malaysia, Hong Kong and Taiwan.</p>
+        <p>Since then I've spent 8 years making content for retail, F&amp;B, fashion, automotive and agencies. At Hustle Singapore I ran social on my own. Instagram grew from 8,000 to over 48,000 followers, several videos crossed a million views, and I helped launch the in-house Creative Studio, which took on clients like Hyundai and McLaren.</p>
+        <p class="more-hide">I've also co-founded a café that grew to RM900k in yearly sales. So I know what it's like on the other side, when you need the content to actually sell something.</p>
+        <button type="button" class="read-more" id="readMore">Read more ↓</button>
+      </div>
+      <blockquote class="pull reveal">“Big campaign or 30-second Reel, the brief is the same: make something people <em>actually want to watch.</em>”</blockquote>
+      <div class="caps reveal">
         <span>Content strategy</span><span>Scripting</span><span>Filming</span><span>Editing</span><span>Ad creatives</span><span>Social media management</span><span>Websites &amp; landing pages</span>
       </div>
     </div>
@@ -853,10 +992,6 @@
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee sec-ink" aria-label="Brands I've made content for">
-  <div class="marquee-track" id="marquee"></div>
-</div>
 
 <!-- CTA -->
 <section class="sec cta" id="contact">
@@ -883,7 +1018,6 @@
     <nav><p>Accounts</p><a href="https://www.xiaohongshu.com/user/profile/633fc41a000000001901d571" target="_blank" rel="noopener">Xiaohongshu</a><a href="https://www.tiktok.com/@angbrothersfuneral" target="_blank" rel="noopener">Ang Brothers TikTok</a><a href="https://www.tiktok.com/@seonghoefuneral" target="_blank" rel="noopener">Seong Hoe TikTok</a></nav>
   </div>
   <div class="foot-mq"><div class="foot-mq-track" id="footMarquee"></div></div>
-  <div class="bigword" aria-label="Elvis Low"><span>E</span><span>L</span><span>V</span><span>I</span><span>S</span><span>L</span><span>O</span><span>W</span></div>
   <div class="foot-base"><span>© 2026 Elvis Low</span><span>SINGAPORE // MALAYSIA</span></div>
 </footer>
 

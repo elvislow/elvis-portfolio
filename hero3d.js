@@ -349,3 +349,4 @@ if (supportsGL()) {
   hero(types);
   rails(types);
 }
+export { buildTypes, lights };

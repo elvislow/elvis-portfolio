@@ -66,21 +66,14 @@ const ACCOUNTS = [
 ];
 
 const PRESS = [
-  { src: "Mediacorp 8world", title: "马国青年拍出丧礼之美", url: "https://www.facebook.com/share/v/1BUpwg9M9Q/", img: "https://www.orientaldaily.com.my/images/uploads/news/2020/AUG_2020/20200805/200802hy04_(2).jpg", cta: "Watch ↗" },
-  { src: "HK01", title: "马来西亚青年定格阴阳的爱", url: "https://www.hk01.com/article/508533", img: "https://cdn.hk01.com/di/media/images/dw/20200808/368819266214039552.jpeg/v5MtRLp9lB111-hN2dOGsmZjw96sj2qOlxPB_pcTwf4?v=w1280r16_9", cta: "Read ↗" },
-  { src: "Sin Chew Daily", title: "刘铭杰用影像记下最后告别", url: "https://johor.sinchew.com.my/news/20200819/johor/3108571", img: "https://www.orientaldaily.com.my/storage/resize_cache/images/uploads/news-cover/2020/AUG_2020/20200805/200802hy03_(2).jpg/669ff3e81c5e2ef64084e4ae9186e040.jpg", cta: "Read ↗" },
+  { src: "Mediacorp 8world", title: "马国青年拍出丧礼之美", url: "https://www.facebook.com/share/v/1BUpwg9M9Q/", img: "img/press/mediacorp.jpg", cta: "Watch ↗" },
+  { src: "HK01", title: "马来西亚青年定格阴阳的爱", url: "https://www.hk01.com/article/508533", img: "img/press/hk01.jpg", cta: "Read ↗" },
+  { src: "Sin Chew Daily", title: "刘铭杰用影像记下最后告别", url: "https://johor.sinchew.com.my/news/20200819/johor/3108571", img: "img/press/sinchew.jpg", cta: "Read ↗" },
   { src: "Oriental Daily", title: "丧礼记录师不忌讳 记下告别最后时光", url: "https://www.orientaldaily.com.my/news/nation/2020/08/06/356046", img: "img/press/oriental.jpg", cta: "Read ↗" },
   { src: "Feminine", title: "刘铭杰：从生死之间 体悟绽放生命", url: "https://feminine.com.my/news/%e4%b8%a7%e7%a4%bc%e8%ae%b0%e5%bd%95%e5%b8%88%e5%88%98%e9%93%ad%e6%9d%b0%ef%bc%9a%e4%bb%8e%e7%94%9f%e6%ad%bb%e4%b9%8b%e9%97%b4-%e4%bd%93%e6%82%9f%e7%bb%bd%e6%94%be%e7%94%9f%e5%91%bd/", img: "img/press/feminine.jpg", cta: "Read ↗" }
 ];
 
-const BTS = [
-  "https://static.wixstatic.com/media/0f4e8c_68c0cad4a55741beaba38a6be7fa010a~mv2.jpg/v1/fill/w_1600,h_1011,al_c,q_85,enc_avif,quality_auto/0f4e8c_68c0cad4a55741beaba38a6be7fa010a~mv2.jpg",
-  "https://static.wixstatic.com/media/0f4e8c_b41ddd28d4ee4b92ac2e4aaffeb53941~mv2.jpg/v1/fill/w_1600,h_1011,al_c,q_85,enc_avif,quality_auto/0f4e8c_b41ddd28d4ee4b92ac2e4aaffeb53941~mv2.jpg",
-  "https://static.wixstatic.com/media/0f4e8c_3bfa2fef2c9542bd85706d6dfcc7b49e~mv2.jpg/v1/fill/w_1600,h_1011,al_c,q_85,enc_avif,quality_auto/0f4e8c_3bfa2fef2c9542bd85706d6dfcc7b49e~mv2.jpg",
-  "https://static.wixstatic.com/media/0f4e8c_c6caebdafdae416a9922674c65d696ec~mv2.jpg/v1/fill/w_1792,h_1075,al_c,q_85,enc_avif,quality_auto/0f4e8c_c6caebdafdae416a9922674c65d696ec~mv2.jpg",
-  "https://static.wixstatic.com/media/0f4e8c_41643477465e49f9847136cb53b1b4f8~mv2.jpg/v1/fill/w_2048,h_1229,al_c,q_90,enc_avif,quality_auto/0f4e8c_41643477465e49f9847136cb53b1b4f8~mv2.jpg",
-  "https://static.wixstatic.com/media/0f4e8c_1c7cdae9a00d41a29ba586163cb84873~mv2.jpg/v1/fill/w_2680,h_1608,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/0f4e8c_1c7cdae9a00d41a29ba586163cb84873~mv2.jpg"
-];
+const BTS = ["img/bts/bts-1.jpg","img/bts/bts-2.jpg","img/bts/bts-3.jpg","img/bts/bts-4.jpg","img/bts/bts-5.jpg","img/bts/bts-6.jpg"];
 
 const BRANDS = ["Hyundai Motor Group", "McLaren", "NUS Business School", "Shanghai Fashion Week", "Hustle Singapore", "MEGALABEL", "DEPO", "Bedrock", "Swissbake", "Fat Cow", "Asian Civilisations Museum"];
 
@@ -121,24 +114,60 @@ function tile([title, url], tag) {
     <span class="t-meta"><span class="t-tag">${v.kind === "tt" ? "TIKTOK" : "VIDEO"}</span></span></button>`;
 }
 
-/* work tabs */
+/* work: featured stage + rail */
 const tabs = document.getElementById("workTabs");
-const grid = document.getElementById("workGrid");
+const rail = document.getElementById("workRail");
+const stage = document.getElementById("stage");
+let cur = { cat: 0, idx: 0 };
+function thumbOf(url) {
+  const v = parse(url);
+  if (v.kind === "yt") return `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+  if (v.kind === "ig") return `img/ig/${v.id}.jpg`;
+  return "";
+}
+function embedOf(url) {
+  const v = parse(url);
+  if (v.kind === "yt") return `<iframe class="${v.vertical ? "v" : ""}" src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
+  if (v.kind === "ig") return `<iframe class="v" src="https://www.instagram.com/${v.type}/${v.id}/embed" allow="autoplay; encrypted-media" title="Instagram video" style="background:#fff"></iframe>`;
+  if (v.kind === "tt") return `<iframe class="v" src="https://www.tiktok.com/embed/v2/${v.id}" allow="autoplay; encrypted-media; fullscreen" title="TikTok video"></iframe>`;
+  return "";
+}
+function setStage(idx, play) {
+  const w = WORK[cur.cat], [title, url] = w.items[idx], v = parse(url), th = thumbOf(url);
+  cur.idx = idx;
+  stage.classList.toggle("playing", !!play);
+  document.getElementById("stageBg").style.backgroundImage = th ? `url("${th}")` : "none";
+  const ar = v.vertical ? (v.kind === "ig" ? "3/4" : "9/16") : "16/9";
+  document.getElementById("stageMedia").innerHTML = play ? embedOf(url)
+    : `<div class="poster" style="--ar:${ar};background-image:url('${th}')"></div><span class="big-play"></span>`;
+  document.getElementById("stageTag").textContent = w.wide ? "YOUTUBE" : (v.kind === "ig" ? "INSTAGRAM REEL" : "SHORT");
+  document.getElementById("stageTitle").textContent = title;
+  document.getElementById("stageCount").textContent = String(idx + 1).padStart(2, "0") + " / " + String(w.items.length).padStart(2, "0");
+  [...rail.children].forEach((t, j) => t.classList.toggle("on", j === idx));
+}
 function showWork(i) {
+  cur.cat = i;
   const w = WORK[i];
   [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
   document.getElementById("workNote").textContent = w.note;
-  document.getElementById("workFile").textContent = w.file;
-  grid.className = "grid stagger" + (w.wide ? " wide" : "") + (grid.classList.contains("in") ? " in" : "");
-  grid.innerHTML = w.items.map(it => tile(it, w.wide ? "YOUTUBE" : (/instagram/.test(it[1]) ? "REEL" : "SHORT"))).join("");
-  if (grid.classList.contains("in")) { grid.classList.remove("in"); void grid.offsetWidth; grid.classList.add("in"); }
+  rail.className = "rail" + (w.wide ? " wide" : "");
+  rail.innerHTML = w.items.map((it, j) => tile(it, w.wide ? "YOUTUBE" : (/instagram/.test(it[1]) ? "REEL" : "SHORT")).replace('<button class="tile', `<button data-j="${j}" class="tile`)).join("");
+  rail.scrollLeft = 0;
+  setStage(0, false);
 }
 tabs.innerHTML = WORK.map(w => `<button role="tab" aria-selected="false">${w.label}<span>${w.items.length}</span></button>`).join("");
 [...tabs.children].forEach((b, i) => b.addEventListener("click", () => showWork(i)));
+stage.addEventListener("click", () => { if (!stage.classList.contains("playing")) setStage(cur.idx, true); });
+rail.addEventListener("click", e => {
+  const t = e.target.closest(".tile"); if (!t) return;
+  e.stopPropagation(); e.preventDefault();
+  setStage(+t.dataset.j, true);
+  stage.scrollIntoView({ behavior: "smooth", block: "center" });
+}, true);
+document.querySelectorAll(".rail-arrows button").forEach(b => b.addEventListener("click", () => rail.scrollBy({ left: b.dataset.dir * rail.clientWidth * .8, behavior: "smooth" })));
 showWork(0);
 
 /* IP */
-document.getElementById("ipGrid").className = "grid ip stagger";
 document.getElementById("ipGrid").innerHTML = IP.map(it => tile(it, "CREATOR IP")).join("");
 document.getElementById("accounts").innerHTML = ACCOUNTS.map(a => `
   <a class="acct" href="${a.url}" target="_blank" rel="noopener">
@@ -265,7 +294,7 @@ if (loader) {
 
 /* 3D tilt on cards (desktop pointers only) */
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll(".step, .press-card, .acct").forEach(el => {
+  document.querySelectorAll(".press-card, .acct").forEach(el => {
     el.classList.add("tilt");
     const max = el.classList.contains("panel-frame") ? 3 : 9;
     let base = "";
@@ -278,3 +307,86 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(pr
     el.addEventListener("pointerleave", () => { el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)"; el.style.transform = ""; });
   });
 }
+
+/* ===== count-up numbers ===== */
+const fmt = n => n.toLocaleString("en-US");
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1600;
+  cio.unobserve(el);
+  (function step(now) {
+    const p = Math.min(1, (now - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 4)));
+    el.textContent = fmt(v) + (p === 1 ? suf : "");
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}), { threshold: .6 });
+document.querySelectorAll("[data-count]").forEach(el => { el.textContent = "0"; cio.observe(el); });
+
+/* ===== website slideshows: cycle on hover (and when visible on touch screens) ===== */
+document.querySelectorAll(".site-shot.slides").forEach(box => {
+  const imgs = [...box.querySelectorAll("img")], dots = [...box.querySelectorAll(".site-dots i")];
+  let i = 0, timer = null;
+  const show = n => {
+    imgs.forEach((im, k) => { im.classList.toggle("on", k === n); im.classList.toggle("out", k === i && k !== n); });
+    dots.forEach((d, k) => d.classList.toggle("on", k === n));
+    i = n;
+  };
+  show(0);
+  const start = () => { if (!timer) timer = setInterval(() => show((i + 1) % imgs.length), 1500); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const card = box.closest(".site");
+  if (matchMedia("(hover: hover)").matches) {
+    card.addEventListener("pointerenter", () => { show((i + 1) % imgs.length); start(); });
+    card.addEventListener("pointerleave", () => { stop(); });
+  } else {
+    new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop(), { threshold: .5 }).observe(box);
+  }
+});
+
+/* ===== pinned horizontal sections ===== */
+const hsecs = [...document.querySelectorAll(".hsec")].map(sec => ({
+  sec, pin: sec.querySelector(".hpin"), track: sec.querySelector(".htrack"), bar: sec.querySelector(".hpin-progress i")
+}));
+function layoutH() {
+  hsecs.forEach(h => {
+    if (innerWidth <= 860) { h.pin.style.height = ""; h.dist = 0; return; }
+    const inner = h.pin.querySelector(".hpin-inner");
+    const visible = inner.clientWidth - h.track.offsetLeft;
+    h.dist = Math.max(0, h.track.scrollWidth - visible);
+    h.pin.style.height = (innerHeight + h.dist) + "px";
+  });
+}
+function tickH() {
+  hsecs.forEach(h => {
+    if (!h.dist) { h.track.style.transform = ""; return; }
+    const top = h.pin.getBoundingClientRect().top;
+    const p = Math.min(1, Math.max(0, -top / h.dist));
+    h.track.style.transform = `translate3d(${-p * h.dist}px,0,0)`;
+    if (h.bar) h.bar.style.width = (p * 100) + "%";
+  });
+  requestAnimationFrame(tickH);
+}
+addEventListener("resize", layoutH); addEventListener("load", layoutH); layoutH(); requestAnimationFrame(tickH);
+
+/* ===== filmstrip: drag + gentle drift ===== */
+(() => {
+  const film = document.getElementById("film"), track = document.getElementById("bts-strip");
+  if (!film) return;
+  track.innerHTML += track.innerHTML;               // loop
+  let x = 0, v = -0.35, drag = false, lx = 0, vel = 0;
+  film.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; vel = 0; film.setPointerCapture(e.pointerId); });
+  film.addEventListener("pointermove", e => { if (!drag) return; const d = e.clientX - lx; lx = e.clientX; x += d; vel = d; });
+  const end = () => { drag = false; };
+  film.addEventListener("pointerup", end); film.addEventListener("pointercancel", end);
+  (function loop() {
+    const half = track.scrollWidth / 2;
+    if (!drag) { vel *= .94; x += vel + v; }
+    if (x < -half) x += half; if (x > 0) x -= half;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ===== about: read more on phones ===== */
+const rm = document.getElementById("readMore");
+if (rm) rm.addEventListener("click", () => document.getElementById("aboutText").classList.add("open"));
