@@ -68,7 +68,10 @@ function buildTypes() {
   const tint = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .32, metalness: .08 });
 
   const types = {};
-  const device = (w, h, r) => ({ w, h, r, parts: [{ geo: extrude(rounded(w, h, r), .14, .05), mat: tint, tint: true }], screen: screenGeo(w - .16, h - .16, r * .7, .14) });
+  const device = (w, h, r) => {
+    const back = screenGeo(w - .16, h - .16, r * .7, .14); back.rotateY(Math.PI);   // same picture on the back, readable from behind
+    return { w, h, r, parts: [{ geo: extrude(rounded(w, h, r), .14, .05), mat: tint, tint: true }], screen: screenGeo(w - .16, h - .16, r * .7, .14), screenBack: back };
+  };
   types.phone = device(1.5, 2.75, .22);
   types.screen = device(2.6, 1.55, .16);
   types.post = device(1.9, 1.9, .2);
@@ -77,7 +80,8 @@ function buildTypes() {
   types.star = { parts: [{ geo: extrude(starShape(), .38, .08), mat: tint, tint: true }] };
 
   const tri = extrude(triShape(), .16, .04); tri.translate(.06, 0, .32);
-  types.play = { parts: [{ geo: extrude(rounded(2, 1.45, .42), .4, .1), mat: tint, tint: true }, { geo: tri, mat: white }] };
+  const triBack = tri.clone(); triBack.rotateY(Math.PI);
+  types.play = { parts: [{ geo: extrude(rounded(2, 1.45, .42), .4, .1), mat: tint, tint: true }, { geo: tri, mat: white }, { geo: triBack, mat: white }] };
 
   const lens = new THREE.CylinderGeometry(.42, .48, .7, 28); lens.rotateX(Math.PI / 2); lens.translate(0, -.05, .6);
   const glassG = new THREE.CircleGeometry(.36, 28); glassG.translate(0, -.05, .96);
@@ -130,10 +134,14 @@ function instanceSet(scene, types, objs, screens) {
       const byTex = {};
       list.forEach(o => (byTex[o.tex] = byTex[o.tex] || []).push(o));
       for (const t in byTex) {
-        const im = new THREE.InstancedMesh(T.screen, screens(T, +t), byTex[t].length);
-        im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false;
-        scene.add(im); meshes.push(im);
-        byTex[t].forEach((o, i) => o.slots.push([im, i]));
+        const faces = T.screenBack ? [T.screen, T.screenBack] : [T.screen];
+        // back face uses a different thumbnail so the two sides differ
+        faces.forEach((geo, side) => {
+          const im = new THREE.InstancedMesh(geo, screens(T, (+t + side * 5) % IDS.length), byTex[t].length);
+          im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false;
+          scene.add(im); meshes.push(im);
+          byTex[t].forEach((o, i) => o.slots.push([im, i]));
+        });
       }
     }
   }
