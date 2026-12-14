@@ -131,9 +131,9 @@ function studioEnv(renderer) {
   const env = pm.fromEquirectangular(tex).texture; tex.dispose(); pm.dispose();
   return env;
 }
-function glassMaterial(env) {
+function glassMaterial(env, opacity = .22) {
   const m = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, roughness: .06, metalness: 0, transparent: true, opacity: .22, depthWrite: false,
+    color: 0xffffff, roughness: .06, metalness: 0, transparent: true, opacity, depthWrite: false,
     envMap: env, envMapIntensity: 1.6, clearcoat: 1, clearcoatRoughness: .04,
     iridescence: .55, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520],
     specularIntensity: 1, ior: 1.5, side: THREE.DoubleSide
@@ -141,22 +141,25 @@ function glassMaterial(env) {
   // bright, more opaque edges (fresnel) so each piece reads as thick glass
   m.onBeforeCompile = sh => {
     sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>
-      float fr = pow(1.0 - abs(dot(normalize(-vViewPosition), normalize(vNormal))), 2.2);
+      vec3 vdir = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(vViewPosition);
+      float fr = pow(1.0 - abs(dot(vdir, normalize(vNormal))), 2.2);
       gl_FragColor.rgb += fr * 0.45;
       gl_FragColor.a = clamp(gl_FragColor.a + fr * 0.75, 0.0, 1.0);`);
   };
   return m;
 }
-function glassify(types, env) {
-  const glass = glassMaterial(env);
+function glassify(types, env, opacity) {
+  const glass = glassMaterial(env, opacity);
   const frost = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .35, transmission: 0, transparent: true, opacity: .85, envMap: env, envMapIntensity: 1.2, clearcoat: 1 });
+  const smoke = glassMaterial(env, Math.min(.6, (opacity || .22) + .25)); smoke.color.set(0x2a1846);
   const out = {};
   for (const k in types) {
     const T = types[k];
     out[k] = Object.assign({}, T, {
-      parts: T.parts.map(p => p.tint ? Object.assign({}, p, { mat: glass }) : (p.mat.color && p.mat.color.getHex() === 0xffffff && !p.mat.map ? Object.assign({}, p, { mat: frost }) : p))
+      parts: T.parts.map(p => p.tint ? Object.assign({}, p, { mat: glass }) : p.mat.map ? p : (p.mat.color && p.mat.color.getHex() === 0xffffff ? Object.assign({}, p, { mat: frost }) : Object.assign({}, p, { mat: smoke })))
     });
   }
+  out._frost = frost;
   return out;
 }
 
@@ -336,6 +339,10 @@ function rails(types) {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -2000, 2000);
   lights(scene);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const env = studioEnv(renderer);
+  scene.environment = env;
+  types = glassify(types, env, .34);
 
   const start = () => document.getElementById("proof").offsetTop;
   const end = () => document.querySelector(".site-footer").offsetTop;
@@ -350,7 +357,7 @@ function rails(types) {
       spin: (Math.random() - .5) * .9, size: .8 + Math.random() * .5
     });
   }
-  const meshes = instanceSet(scene, types, objs, (T) => new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const meshes = instanceSet(scene, types, objs, () => types._frost);
   meshes.forEach(m => m.instanceColor && (m.instanceColor.needsUpdate = true));
 
   let W = 0, H = 0;
@@ -399,4 +406,4 @@ if (supportsGL()) {
   hero(types);
   rails(types);
 }
-export { buildTypes, lights };
+export { buildTypes, lights, studioEnv, glassify };
