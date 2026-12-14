@@ -114,6 +114,52 @@ function buildTypes() {
   return types;
 }
 
+
+/* ---------------- glass look (header) ---------------- */
+function studioEnv(renderer) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 512;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0, "#2a0f4f"); g.addColorStop(.45, "#7a2a8f"); g.addColorStop(.6, "#f240b6"); g.addColorStop(1, "#160a2e");
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  // softbox strips = the bright streaks you see sliding across glass
+  const strip = (cx, cy, w, h, col, a) => { x.globalAlpha = a; x.fillStyle = col; x.filter = "blur(6px)"; x.fillRect(cx, cy, w, h); x.filter = "none"; x.globalAlpha = 1; };
+  strip(120, 60, 60, 300, "#ffffff", .95); strip(420, 40, 260, 40, "#ffffff", .9); strip(760, 120, 50, 260, "#d8ffef", .8);
+  strip(560, 300, 180, 26, "#b8ff2e", .7); strip(40, 380, 220, 30, "#ffd3f1", .8); strip(900, 40, 40, 180, "#ffffff", .9);
+  const tex = new THREE.CanvasTexture(c); tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(renderer);
+  const env = pm.fromEquirectangular(tex).texture; tex.dispose(); pm.dispose();
+  return env;
+}
+function glassMaterial(env) {
+  const m = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: .06, metalness: 0, transparent: true, opacity: .22, depthWrite: false,
+    envMap: env, envMapIntensity: 1.6, clearcoat: 1, clearcoatRoughness: .04,
+    iridescence: .55, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520],
+    specularIntensity: 1, ior: 1.5, side: THREE.DoubleSide
+  });
+  // bright, more opaque edges (fresnel) so each piece reads as thick glass
+  m.onBeforeCompile = sh => {
+    sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>
+      float fr = pow(1.0 - abs(dot(normalize(-vViewPosition), normalize(vNormal))), 2.2);
+      gl_FragColor.rgb += fr * 0.45;
+      gl_FragColor.a = clamp(gl_FragColor.a + fr * 0.75, 0.0, 1.0);`);
+  };
+  return m;
+}
+function glassify(types, env) {
+  const glass = glassMaterial(env);
+  const frost = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .35, transmission: 0, transparent: true, opacity: .85, envMap: env, envMapIntensity: 1.2, clearcoat: 1 });
+  const out = {};
+  for (const k in types) {
+    const T = types[k];
+    out[k] = Object.assign({}, T, {
+      parts: T.parts.map(p => p.tint ? Object.assign({}, p, { mat: glass }) : (p.mat.color && p.mat.color.getHex() === 0xffffff && !p.mat.map ? Object.assign({}, p, { mat: frost }) : p))
+    });
+  }
+  return out;
+}
+
 /* ---------------- instancing helper ---------------- */
 function instanceSet(scene, types, objs, screens) {
   // group objects by type
@@ -163,10 +209,14 @@ function hero(types) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.appendChild(renderer.domElement);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, .1, 140);
   const world = new THREE.Group(); scene.add(world);
   lights(scene);
+  const env = studioEnv(renderer);
+  scene.environment = env;
+  types = glassify(types, env);
 
   const loader = new THREE.TextureLoader(); loader.setCrossOrigin("anonymous");
   const cache = {};
