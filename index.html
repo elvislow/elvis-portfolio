@@ -798,6 +798,7 @@
   .tabs button:not([aria-selected="true"]):hover,.tabs button:not([aria-selected="true"]):focus-visible{border-color:#f240b6;transform:translateY(-3px);box-shadow:0 8px 20px rgba(242,64,182,.3);color:#fff}
   .tabs button.demo:not([aria-selected="true"]){border-color:#b8ff2e;transform:translateY(-3px);box-shadow:0 0 0 3px rgba(184,255,46,.25),0 8px 22px rgba(184,255,46,.25)}
   @media (prefers-reduced-motion:reduce){.tab-hint i{animation:none}}
+  .hero-dim{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.1);pointer-events:none}
 </style>
 </head>
 <body>
@@ -822,6 +823,7 @@
 <header class="hero" id="top">
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="hero3d" id="hero3d" aria-hidden="true"></div>
+  <div class="hero-dim" aria-hidden="true"></div>
   <div class="topbar">
     <a href="#top" class="logo"><span class="mark"><i></i><i></i><i></i></span>Elvis Low</a>
     <div class="top-actions">
