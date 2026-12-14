@@ -58,7 +58,8 @@ const IP = [
   ["Behind the Hustle · Sam Lo, Ep 2", "https://youtube.com/shorts/QAgDhBgd5ws"],
   ["Stop doing random workouts. Start sculpting.", "https://youtube.com/shorts/Y7J-W6hf-WA"],
   ["Vivian's Singapore Colour Walk", "https://youtube.com/shorts/zdxdfsjBAWM"],
-  ["Jamila's Dance Class", "https://youtube.com/shorts/OoSPR1vrPe4"]
+  ["Models Extraordinary · From my classroom to the GAIA stage", "https://www.instagram.com/reel/Dfi5adtyWBr/"],
+  ["Bellydance Extraordinaire · Goddess Arrival", "https://www.instagram.com/reel/DbGZrTNP0w-/"]
 ];
 
 const ACCOUNTS = [
