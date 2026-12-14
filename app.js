@@ -159,6 +159,22 @@ function showWork(i) {
 }
 tabs.innerHTML = WORK.map(w => `<button role="tab" aria-selected="false">${w.label}<span>${w.items.length}</span></button>`).join("");
 [...tabs.children].forEach((b, i) => b.addEventListener("click", () => showWork(i)));
+/* first time the tabs scroll into view, a highlight walks across them once to show they switch */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let done = false, stop = false;
+  const btns = [...tabs.children];
+  tabs.addEventListener("pointerdown", () => { stop = true; btns.forEach(b => b.classList.remove("demo")); }, { once: true });
+  new IntersectionObserver((es, ob) => es.forEach(e => {
+    if (!e.isIntersecting || done) return;
+    done = true; ob.disconnect();
+    const order = btns.map((_, i) => i).filter(i => i !== cur.cat);
+    order.forEach((i, k) => {
+      setTimeout(() => { if (!stop) btns[i].classList.add("demo"); }, 700 + k * 650);
+      setTimeout(() => btns[i].classList.remove("demo"), 700 + k * 650 + 600);
+    });
+  }), { threshold: 0.9 }).observe(tabs);
+})();
 stage.addEventListener("click", () => { if (!stage.classList.contains("playing")) setStage(cur.idx, true); });
 rail.addEventListener("click", e => {
   const t = e.target.closest(".tile"); if (!t) return;

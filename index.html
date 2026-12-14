@@ -789,6 +789,15 @@
   /* keep the whole headline + bottom line above the dock on short desktop screens */
   .hero h1.hx{font-size:clamp(54px,min(9.6vw,15vh),148px)}
   .hero-center{padding-bottom:max(96px,11vh)}
+  /* work tabs: make switching obvious */
+  .tab-hint{text-align:center;font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:#b8ff2e;opacity:.85;margin:-30px 0 34px}
+  .tab-hint i{display:inline-block;font-style:normal;animation:hintBob 1.4s ease-in-out infinite}
+  @keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  .tab-hint+.tabs{margin-top:0}
+  .tabs button{transition:transform .2s var(--ease),border-color .2s,background .2s,color .2s,box-shadow .2s}
+  .tabs button:not([aria-selected="true"]):hover,.tabs button:not([aria-selected="true"]):focus-visible{border-color:#f240b6;transform:translateY(-3px);box-shadow:0 8px 20px rgba(242,64,182,.3);color:#fff}
+  .tabs button.demo:not([aria-selected="true"]){border-color:#b8ff2e;transform:translateY(-3px);box-shadow:0 0 0 3px rgba(184,255,46,.25),0 8px 22px rgba(184,255,46,.25)}
+  @media (prefers-reduced-motion:reduce){.tab-hint i{animation:none}}
 </style>
 </head>
 <body>
@@ -918,6 +927,7 @@
       <h2><span class="ln"><span>The <em>work</em></span></span></h2>
       <p><span class="ln"><span style="--r:1">Commercials, corporate and brand videos, and social media content I produced in Singapore and Malaysia. Tap any video to play it right here.</span></span></p>
     </div>
+    <p class="tab-hint" aria-hidden="true">// TAP TO SWITCH CATEGORY <i>↓</i></p>
     <div class="tabs" role="tablist" aria-label="Work categories" id="workTabs"></div>
     <p class="tab-note" id="workNote"></p>
     <div class="stage-wrap reveal" data-scrub="panel">
